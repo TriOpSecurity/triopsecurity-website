@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import emblem from '@/assets/logo-emblem.png'
 
 /**
- * Abstract attack-surface / network visualization used in the hero.
- * Purely decorative — hidden from assistive technology.
+ * Abstract attack-surface / network visualization used in the hero, with the
+ * TriOpSecurity emblem glowing at its core. Purely decorative.
  */
 export function NetworkVisual() {
   const reduced = useReducedMotion()
@@ -29,14 +30,14 @@ export function NetworkVisual() {
       />
       <svg viewBox="0 0 400 370" className="relative w-full" role="img" aria-hidden="true">
         <defs>
-          <radialGradient id="core" cx="50%" cy="40%" r="60%">
-            <stop offset="0" stopColor="#38bdf8" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#0ea5e9" stopOpacity="0.2" />
-          </radialGradient>
           <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5fd0fb" />
-            <stop offset="1" stopColor="#1e6a8e" />
+            <stop offset="0" stopColor="#9be23c" />
+            <stop offset="1" stopColor="#2b6a1a" />
           </linearGradient>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#a6f000" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#63d019" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
         {/* Concentric exposure rings */}
@@ -48,7 +49,7 @@ export function NetworkVisual() {
             r={r}
             fill="none"
             stroke="url(#ring)"
-            strokeOpacity={0.18 + i * 0.07}
+            strokeOpacity={0.2 + i * 0.07}
             strokeWidth="1"
             strokeDasharray={i === 0 ? '3 6' : undefined}
           />
@@ -62,8 +63,8 @@ export function NetworkVisual() {
             y1={nodes[a].cy}
             x2={nodes[b].cx}
             y2={nodes[b].cy}
-            stroke="#38bdf8"
-            strokeOpacity="0.25"
+            stroke="#63d019"
+            strokeOpacity="0.28"
             strokeWidth="1"
           />
         ))}
@@ -71,31 +72,24 @@ export function NetworkVisual() {
         {/* Nodes */}
         {nodes.map((n, i) =>
           reduced ? (
-            <circle key={i} cx={n.cx} cy={n.cy} r={n.r} fill="#5fd0fb" fillOpacity="0.85" />
+            <circle key={i} cx={n.cx} cy={n.cy} r={n.r} fill="#9be23c" fillOpacity="0.9" />
           ) : (
             <motion.circle
               key={i}
               cx={n.cx}
               cy={n.cy}
               r={n.r}
-              fill="#5fd0fb"
-              initial={{ opacity: 0.4 }}
-              animate={{ opacity: [0.4, 0.95, 0.4] }}
+              fill="#9be23c"
+              initial={{ opacity: 0.45 }}
+              animate={{ opacity: [0.45, 0.95, 0.45] }}
               transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
             />
           ),
         )}
 
-        {/* Core */}
-        <circle cx="200" cy="160" r="26" fill="url(#core)" />
-        <circle cx="200" cy="160" r="26" fill="none" stroke="#38bdf8" strokeWidth="1.5" />
-        <path
-          d="M200 146l10 3.5v7c0 6-4 11.3-10 13-6-1.7-10-7-10-13v-7l10-3.5z"
-          fill="none"
-          stroke="#e0f2fe"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
+        {/* Core glow + brand emblem */}
+        <circle cx="200" cy="160" r="70" fill="url(#coreGlow)" />
+        <image href={emblem} x="150" y="112" width="100" height="96" />
       </svg>
     </div>
   )
