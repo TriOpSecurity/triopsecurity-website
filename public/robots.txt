@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the host/sitemap URL once the production domain is confirmed.
+Sitemap: https://REPLACE_WITH_PRODUCTION_DOMAIN/sitemap.xml
