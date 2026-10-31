@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 interface RevealProps {
@@ -8,17 +8,15 @@ interface RevealProps {
   className?: string
   /** HTML element to render. */
   as?: 'div' | 'section' | 'li' | 'article'
-  /**
-   * When true, animate immediately on mount instead of on scroll-into-view.
-   * Use for above-the-fold content so it is never gated behind an
-   * IntersectionObserver callback.
-   */
+  /** Animate immediately on mount instead of on scroll-into-view. */
   immediate?: boolean
 }
 
 /**
- * Gentle reveal animation. Falls back to a static element when the user prefers
- * reduced motion, so content never depends on animation to be visible.
+ * Gentle reveal animation with a hard safety guarantee: content is never left
+ * invisible. It animates in when scrolled into view, but a short fallback timer
+ * reveals it regardless, so the site never depends on the IntersectionObserver
+ * (or on animation at all) to communicate information.
  */
 export function Reveal({
   children,
@@ -28,25 +26,31 @@ export function Reveal({
   immediate = false,
 }: RevealProps) {
   const reduced = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const [fallback, setFallback] = useState(false)
+
+  // Safety net: if the observer hasn't reported this element in view shortly
+  // after mount, reveal it anyway so content can never get stuck hidden.
+  useEffect(() => {
+    const t = window.setTimeout(() => setFallback(true), 900)
+    return () => window.clearTimeout(t)
+  }, [])
 
   if (reduced) {
     const Tag = as
     return <Tag className={className}>{children}</Tag>
   }
 
+  const show = immediate || inView || fallback
   const MotionTag = motion[as]
-  const animateProps = immediate
-    ? { animate: { opacity: 1, y: 0 } }
-    : {
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-60px' },
-      }
 
   return (
     <MotionTag
+      ref={ref as never}
       className={className}
       initial={{ opacity: 0, y: 16 }}
-      {...animateProps}
+      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
