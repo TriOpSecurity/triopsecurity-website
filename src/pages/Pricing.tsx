@@ -12,7 +12,7 @@ export function Pricing() {
   useDocumentMeta({
     title: 'Pricing',
     description:
-      'TriOpSecurity pricing for products, security assessment packages, enterprise solutions, and custom engagements. Contact us for pricing tailored to your scope.',
+      'TriOpSecurity pricing for security assessment packages, enterprise solutions, and custom engagements. Contact us for pricing tailored to your scope.',
   })
 
   return (

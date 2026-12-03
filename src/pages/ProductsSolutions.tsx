@@ -1,5 +1,7 @@
-import { ArrowRight } from 'lucide-react'
-import { products, solutions } from '@/data/products'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { internship, products, solutions } from '@/data/products'
+import { mailto } from '@/data/company'
+import { StatusBadge } from '@/components/ui/Badge'
 import { getIcon } from '@/lib/icons'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -15,12 +17,15 @@ export function ProductsSolutions() {
       'Explore TriOpSecurity products and security solutions — from attack surface management to web, API, and offensive security assessments.',
   })
 
+  const InternshipIcon = getIcon(internship.icon)
+  const internshipMail = mailto('general', 'VAPT Internship enquiry')
+
   return (
     <>
       <PageHeader
         eyebrow="Products & Solutions"
         title="Tools and solutions for real-world security"
-        description="We build offensive security tooling and apply it to practical solutions. Every product is labelled with an honest development status — we clearly separate what's available today from what's still in development."
+        description="We build our own offensive security tools and use them alongside manual testing. Every tool is labelled with its real status, and right now all of them are still in development."
       />
 
       {/* Products */}
@@ -28,7 +33,7 @@ export function ProductsSolutions() {
         <SectionHeading
           eyebrow="Product Catalogue"
           title="Our products"
-          description="Each product shows its current status: Available, In Testing, In Development, or Planned."
+          description="Bounty Hunter, our VAPT platform, and our attack surface tool. None is publicly released yet; ask us if you would like to hear when they are."
         />
         <div className="mt-10 space-y-6">
           {products.map((p, i) => (
@@ -37,6 +42,52 @@ export function ProductsSolutions() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* Training */}
+      <section id={internship.id} className="container-page scroll-mt-24 pb-16">
+        <Reveal className="rounded-2xl border border-line bg-ink-800/50 p-6 shadow-card sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-ink-700/70 text-accent-soft">
+                <InternshipIcon className="h-6 w-6" />
+              </span>
+              <div>
+                <h2 className="text-xl font-bold">
+                  {internship.name}
+                  <span className="ml-2 text-sm font-normal text-slate-500">
+                    {internship.duration}
+                  </span>
+                </h2>
+                <p className="mt-1 text-sm text-accent-soft">
+                  For {internship.audience.join(' and ').toLowerCase()}
+                </p>
+              </div>
+            </div>
+            <StatusBadge status={internship.status} className="shrink-0" />
+          </div>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-300">
+            {internship.summary}
+          </p>
+          <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-slate-400">
+            What it covers
+          </h3>
+          <ul className="mt-3 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
+            {internship.topics.map((t) => (
+              <li key={t} className="flex items-start gap-2.5 text-sm text-slate-300">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+          {internshipMail && (
+            <div className="mt-7">
+              <Button href={internshipMail} variant="secondary">
+                Ask about the internship
+              </Button>
+            </div>
+          )}
+        </Reveal>
       </section>
 
       {/* Solutions */}

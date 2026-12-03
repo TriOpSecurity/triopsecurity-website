@@ -32,8 +32,6 @@ export interface Product {
   docsUrl?: string | null
   /** Whether a "request information" email CTA should be offered. */
   allowRequestInfo?: boolean
-  /** Marks the flagship production-ready tool. */
-  featured?: boolean
 }
 
 export const STATUS_META: Record<
@@ -64,18 +62,71 @@ export const STATUS_META: Record<
 
 export const products: Product[] = [
   {
-    id: 'flagship-v1',
-    // Placeholder name — replace with the official product name when supplied.
+    id: 'bounty-hunter',
+    name: 'Bounty Hunter',
+    icon: 'bug',
+    tagline: 'An AI agent that hunts, verifies, and reports security bugs.',
+    shortDescription:
+      'An autonomous AI agent for authorized bug-bounty and penetration testing work: it runs recon, tests the target, verifies each finding, and drafts the report.',
+    overview:
+      'Bounty Hunter is an AI agent for bug-bounty hunters and penetration testers. Given an authorized target and a goal in plain English, it runs reconnaissance, tests for vulnerabilities, confirms each finding with a live check before recording it, and writes a report. A scope gate checks every request, so out-of-scope targets are always blocked.',
+    status: 'in-development',
+    capabilities: [
+      'Automated recon on authorized targets',
+      'Vulnerability testing with live verification of each finding',
+      'Refuses to record findings the evidence does not support',
+      'Scope gate that blocks any out-of-scope request',
+      'Draft reports ready for review',
+    ],
+    intendedUsers: [
+      'Bug-bounty hunters working on authorized programs',
+      'Penetration testers',
+    ],
+    limitations: [
+      'In active development and not yet publicly released.',
+      'Supports, but does not replace, manual testing and human review.',
+    ],
+    externalUrl: null,
+    docsUrl: null,
+    allowRequestInfo: true,
+  },
+  {
+    id: 'vapt-tool',
+    // Working name — replace with the official name when confirmed.
+    name: 'TriOp VAPT Platform',
+    isPlaceholderName: true,
+    icon: 'crosshair',
+    tagline: 'One platform to run and manage VAPT engagements.',
+    shortDescription:
+      'A platform for running authorized VAPT engagements end to end: scope, testing workflows, findings, and reporting in one place.',
+    overview:
+      'The TriOp VAPT Platform brings an assessment together in one place, from agreed scope through testing workflows to findings and reports. It is built security-first, with multi-factor sign-in, role-based access, a full audit trail, and an emergency kill switch for running activity.',
+    status: 'in-development',
+    capabilities: [
+      'Engagement and scope management',
+      'Assisted testing workflows for authorized targets',
+      'Findings tracking and reporting',
+      'Multi-factor sign-in, role-based access, and audit logging',
+      'Emergency kill switch to stop running activity',
+    ],
+    intendedUsers: ['VAPT teams and consultancies', 'In-house security teams'],
+    limitations: ['In active development and not yet publicly released.'],
+    externalUrl: null,
+    docsUrl: null,
+    allowRequestInfo: true,
+  },
+  {
+    id: 'asm',
+    // Working name — replace with the official name when confirmed.
     name: 'TriOp ASM',
     isPlaceholderName: true,
     icon: 'radar',
     tagline: 'Attack surface discovery and exposure monitoring.',
     shortDescription:
-      'Our first production-ready tool. It helps teams discover internet-facing assets and review potential exposure from an attacker’s perspective.',
+      'Finds your internet-facing assets and shows what is exposed, so you can see your organization the way an attacker would.',
     overview:
-      'The flagship TriOpSecurity tool focuses on external attack surface visibility — enumerating internet-facing assets, surfacing exposed services, and helping security teams prioritise what to review first. Version 1 is production-ready and in active use, while improvements continue in each release.',
-    status: 'available',
-    version: 'Version 1',
+      'TriOp ASM focuses on external attack surface visibility: discovering internet-facing assets, identifying exposed services and technologies, and helping teams decide what to review first.',
+    status: 'in-development',
     capabilities: [
       'External asset discovery and inventory',
       'Exposed service and technology identification',
@@ -83,85 +134,50 @@ export const products: Product[] = [
       'Exportable findings for assessment workflows',
     ],
     intendedUsers: [
-      'Security teams establishing attack-surface visibility',
+      'Companies that want to know what they expose online',
       'VAPT engineers scoping external assessments',
-      'Organizations tracking internet-facing exposure over time',
     ],
     limitations: [
-      'Version 1 is production-ready but under continuous improvement.',
+      'In active development and not yet publicly released.',
       'Automated discovery complements, but does not replace, manual assessment.',
     ],
-    externalUrl: null, // Set to the live tool/platform URL when available.
-    docsUrl: null,
-    allowRequestInfo: true,
-    featured: true,
-  },
-  {
-    id: 'web-vapt-suite',
-    name: 'Web Assessment Toolkit',
-    isPlaceholderName: true,
-    icon: 'globe',
-    tagline: 'Assisted web application security testing.',
-    shortDescription:
-      'Tooling to support authorized web application vulnerability assessment and penetration testing workflows.',
-    overview:
-      'A toolkit under active development to streamline authorized web application testing — supporting reconnaissance, issue tracking, and evidence collection for VAPT engagements.',
-    status: 'in-development',
-    capabilities: [
-      'Guided reconnaissance for authorized targets',
-      'Finding and evidence organisation',
-      'Reporting-ready output for engagements',
-    ],
-    intendedUsers: ['Penetration testers', 'Application security teams'],
-    externalUrl: null,
-    docsUrl: null,
-    allowRequestInfo: true,
-  },
-  {
-    id: 'api-security-scanner',
-    name: 'API Security Analyzer',
-    isPlaceholderName: true,
-    icon: 'braces',
-    tagline: 'API-focused security analysis.',
-    shortDescription:
-      'An analyzer being built to help identify common API security weaknesses during authorized testing.',
-    overview:
-      'A tool in internal testing aimed at authentication, authorization, and input-handling weaknesses across REST and GraphQL APIs, designed to fit into authorized assessment workflows.',
-    status: 'in-testing',
-    capabilities: [
-      'Authentication and authorization checks',
-      'Input validation analysis',
-      'Workflow-aware testing support',
-    ],
-    intendedUsers: ['API security testers', 'Platform engineering teams'],
-    externalUrl: null,
-    docsUrl: null,
-    allowRequestInfo: true,
-  },
-  {
-    id: 'redteam-ops',
-    name: 'Red-Team Operations Console',
-    isPlaceholderName: true,
-    icon: 'crosshair',
-    tagline: 'Coordination for authorized adversary simulation.',
-    shortDescription:
-      'A planned platform to help plan, coordinate, and document authorized red-team engagements.',
-    overview:
-      'A planned offering to support engagement planning, scope management, and structured documentation for authorized adversary-simulation exercises.',
-    status: 'planned',
-    capabilities: [
-      'Engagement planning and scope tracking',
-      'Structured activity documentation',
-      'Reporting and debrief support',
-    ],
-    intendedUsers: ['Red-team operators', 'Security leadership'],
     externalUrl: null,
     docsUrl: null,
     allowRequestInfo: true,
   },
 ]
 
-export const featuredProduct = products.find((p) => p.featured) ?? products[0]
+/** Training programs. Same status vocabulary as products. */
+export interface Program {
+  id: string
+  icon: string
+  name: string
+  duration: string
+  status: ProductStatus
+  summary: string
+  audience: string[]
+  topics: string[]
+}
+
+export const internship: Program = {
+  id: 'vapt-internship',
+  icon: 'graduation-cap',
+  name: 'VAPT Internship',
+  duration: '3 months',
+  status: 'in-development',
+  summary:
+    'A structured, hands-on training module for interns who want to work in offensive security. It moves from networking fundamentals to web and API testing, and ends with planning a real engagement.',
+  audience: ['Students', 'Working professionals moving into security'],
+  topics: [
+    'Networking fundamentals, host discovery, and service enumeration',
+    'How web apps work: authentication, sessions, and access control',
+    'Web vulnerabilities: injection, XSS, CSRF, SSRF, file upload, business logic',
+    'API security: authentication, authorization (BOLA), rate limiting',
+    'Risk rating with CVSS and writing clear findings',
+    'Planning an authorized engagement',
+  ],
+}
+
 
 export interface Solution {
   id: string

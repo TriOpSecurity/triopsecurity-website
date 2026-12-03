@@ -30,41 +30,6 @@ export interface PricingSection {
 
 export const pricingSections: PricingSection[] = [
   {
-    id: 'product-pricing',
-    title: 'Product Pricing',
-    description:
-      'Access to TriOpSecurity tools. Pricing is shared directly, based on scope and usage.',
-    tiers: [
-      {
-        id: 'product-starter',
-        name: 'Starter',
-        description: 'For teams beginning to establish attack-surface visibility.',
-        price: null,
-        intendedFor: 'Small teams and early adopters',
-        features: [
-          'Access to the available Version 1 tool',
-          'Core attack-surface discovery',
-          'Exportable findings',
-        ],
-        ctaSubject: 'Product pricing enquiry — Starter',
-      },
-      {
-        id: 'product-pro',
-        name: 'Professional',
-        description: 'For security teams operating continuous exposure review.',
-        price: null,
-        intendedFor: 'Security and VAPT teams',
-        features: [
-          'Everything in Starter',
-          'Expanded discovery scope',
-          'Priority product support',
-        ],
-        featured: true,
-        ctaSubject: 'Product pricing enquiry — Professional',
-      },
-    ],
-  },
-  {
     id: 'assessment-packages',
     title: 'Security Assessment Packages',
     description:

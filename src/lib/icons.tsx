@@ -19,6 +19,8 @@ import {
   Lock,
   Mail,
   ArrowRight,
+  Bug,
+  GraduationCap,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -47,6 +49,8 @@ const registry: Record<string, LucideIcon> = {
   lock: Lock,
   mail: Mail,
   'arrow-right': ArrowRight,
+  bug: Bug,
+  'graduation-cap': GraduationCap,
 }
 
 export function getIcon(name: string): LucideIcon {

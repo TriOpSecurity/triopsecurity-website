@@ -2,7 +2,6 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { Hero } from '@/components/home/Hero'
 import { CompanyIntro } from '@/components/home/CompanyIntro'
 import { CoreCapabilities } from '@/components/home/CoreCapabilities'
-import { FeaturedProduct } from '@/components/home/FeaturedProduct'
 import { DevelopmentPipeline } from '@/components/home/DevelopmentPipeline'
 import { WhyUs } from '@/components/home/WhyUs'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
@@ -20,7 +19,6 @@ export function Home() {
       <Hero />
       <CompanyIntro />
       <CoreCapabilities />
-      <FeaturedProduct />
       <DevelopmentPipeline />
       <WhyUs />
       <ServicesPreview />

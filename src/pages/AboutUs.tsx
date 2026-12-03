@@ -48,9 +48,9 @@ export function AboutUs() {
               better.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              We are an early-stage company. One of our tools is production-ready in its
-              first version and continues to improve, while other tools are in testing,
-              development, or planning. We represent the maturity of each honestly.
+              We are an early-stage company. We build our own VAPT and red-teaming tools,
+              and we test websites and applications by hand. Our three tools and our
+              internship program are all still in development, and we say so plainly.
             </p>
           </Reveal>
 
@@ -116,11 +116,11 @@ export function AboutUs() {
           <div className="flex items-start gap-4">
             <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
             <div>
-              <h3 className="text-base font-semibold">Version 1 tool in production</h3>
+              <h3 className="text-base font-semibold">Building our tools and training</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                Our first security tool is production-ready and in active use, with ongoing
-                improvements. Additional tools are progressing through testing and
-                development.
+                Bounty Hunter, our VAPT platform, and our attack surface tool are in active
+                development, alongside a 3-month VAPT internship for students and working
+                professionals. We deliver manual security testing services today.
               </p>
             </div>
           </div>
