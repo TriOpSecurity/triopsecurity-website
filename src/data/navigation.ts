@@ -5,7 +5,7 @@ export interface NavItem {
 
 export const mainNav: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Products & Solutions', to: '/products' },
+  { label: 'Products', to: '/products' },
   { label: 'Services', to: '/services' },
   { label: 'About Us', to: '/about' },
   { label: 'Pricing', to: '/pricing' },

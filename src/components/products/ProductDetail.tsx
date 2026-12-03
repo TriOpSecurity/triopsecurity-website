@@ -4,7 +4,7 @@ import { mailto } from '@/data/company'
 import { StatusBadge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 
-/** Full product entry on the Products & Solutions page: one full-width ruled row. */
+/** Full product entry on the Products page: one full-width ruled row. */
 export function ProductDetail({ product, index }: { product: Product; index: number }) {
   const requestMail = product.allowRequestInfo
     ? mailto('products', `Product information — ${product.name}`)

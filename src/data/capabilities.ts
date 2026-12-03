@@ -15,7 +15,7 @@ export const capabilities: Capability[] = [
     title: 'Attack Surface Management',
     description:
       'Identify and review internet-facing assets to understand external exposure.',
-    to: '/products#external-asm',
+    to: '/services#external-asm',
   },
   {
     id: 'va',
