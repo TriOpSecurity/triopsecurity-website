@@ -49,17 +49,17 @@ export function Hero() {
       {/* Measuring grid, faded toward the edges, with a green glow behind the emblem. */}
       <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="container-page grid min-h-[calc(100svh-72px)] content-center items-center gap-8 py-12 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-[4vw] lg:py-20">
+      <div className="container-page grid min-h-[calc(100svh-72px)] content-center items-center gap-8 py-12 sm:gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-[4vw] lg:py-20">
         <div>
           <h1
             id="hero-title"
-            className="text-[clamp(2.75rem,5.6vw,6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-50"
+            className="text-[clamp(2.5rem,5.2vw,6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-50"
           >
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line block">Find the gaps</span>
+              <span className="hero-line block">We Don't Break In.</span>
             </span>
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line block text-accent">before attackers do.</span>
+              <span className="hero-line block text-accent">We Break Through.</span>
             </span>
           </h1>
 
