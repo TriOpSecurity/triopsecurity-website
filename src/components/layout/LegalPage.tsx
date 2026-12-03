@@ -13,7 +13,7 @@ interface LegalPageProps {
 export function LegalPage({ title, lastUpdated, intro, children }: LegalPageProps) {
   return (
     <>
-      <PageHeader eyebrow="Legal" title={title} description={intro} />
+      <PageHeader plain eyebrow="Legal" title={title} description={intro} />
       <section className="container-page py-14">
         <p className="text-sm text-slate-500">Last updated: {lastUpdated}</p>
         <div className="mt-8 max-w-3xl space-y-8">{children}</div>

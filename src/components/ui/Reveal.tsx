@@ -1,6 +1,9 @@
-import { motion, useInView } from 'framer-motion'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useRef, type ReactNode } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 interface RevealProps {
   children: ReactNode
@@ -13,10 +16,13 @@ interface RevealProps {
 }
 
 /**
- * Gentle reveal animation with a hard safety guarantee: content is never left
- * invisible. It animates in when scrolled into view, but a short fallback timer
- * reveals it regardless, so the site never depends on the IntersectionObserver
- * (or on animation at all) to communicate information.
+ * Scroll-triggered reveal. Each element animates in the moment it enters the
+ * viewport (not all at once on load), so content keeps animating all the way
+ * down the page. `immediate` animates on mount instead — used for above-the-fold
+ * content. Hard safety guarantee: content is never left invisible. Under
+ * reduced-motion we add no animation at all, so the element renders at its
+ * natural, fully-visible state; the same is true if JS never runs, since no
+ * hidden initial state is set in markup.
  */
 export function Reveal({
   children,
@@ -25,35 +31,42 @@ export function Reveal({
   as = 'div',
   immediate = false,
 }: RevealProps) {
-  const reduced = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-  const [fallback, setFallback] = useState(false)
 
-  // Safety net: if the observer hasn't reported this element in view shortly
-  // after mount, reveal it anyway so content can never get stuck hidden.
-  useEffect(() => {
-    const t = window.setTimeout(() => setFallback(true), 900)
-    return () => window.clearTimeout(t)
-  }, [])
+  useGSAP(
+    () => {
+      const el = ref.current
+      if (!el) return
 
-  if (reduced) {
-    const Tag = as
-    return <Tag className={className}>{children}</Tag>
-  }
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from(el, {
+          autoAlpha: 0,
+          y: 24,
+          duration: 0.7,
+          delay,
+          ease: 'power3.out',
+          ...(immediate
+            ? {}
+            : {
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 85%',
+                  once: true,
+                },
+              }),
+        })
+      })
 
-  const show = immediate || inView || fallback
-  const MotionTag = motion[as]
+      return () => mm.revert()
+    },
+    { scope: ref },
+  )
 
+  const Tag = as
   return (
-    <MotionTag
-      ref={ref as never}
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <Tag ref={ref as never} className={className}>
       {children}
-    </MotionTag>
+    </Tag>
   )
 }
