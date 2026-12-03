@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 interface SectionHeadingProps {
+  /** Deprecated: no longer rendered. The heading carries its own weight. */
   eyebrow?: string
   title: ReactNode
   description?: ReactNode
@@ -10,7 +11,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = 'left',
@@ -19,15 +19,21 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'max-w-2xl',
+        'max-w-4xl',
         align === 'center' && 'mx-auto text-center',
         className,
       )}
     >
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
+      <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">{title}</h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-slate-400">{description}</p>
+        <p
+          className={cn(
+            'mt-5 max-w-[62ch] text-base leading-relaxed text-slate-400 lg:text-lg',
+            align === 'center' && 'mx-auto',
+          )}
+        >
+          {description}
+        </p>
       )}
     </div>
   )

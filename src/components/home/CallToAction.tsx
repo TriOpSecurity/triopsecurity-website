@@ -1,31 +1,79 @@
-import { ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ArrowRight, Mail } from 'lucide-react'
+import { company, mailto } from '@/data/company'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 
-export function CallToAction() {
+interface CallToActionProps {
+  title?: string
+  body?: ReactNode
+  /** Email subject for the primary action. */
+  subject?: string
+  /** Secondary action; defaults to "See our tools". Pass null to hide. */
+  secondary?: { to: string; label: string } | null
+}
+
+/** Full-bleed closing band used at the end of every main page: the one next step, email. */
+export function CallToAction({
+  title = 'Ready to test your app?',
+  body = "Tell us what you want tested. We'll reply with a proposed scope and plan. Pricing is based on scope, and testing starts only after written authorization.",
+  subject = 'Security testing enquiry',
+  secondary = { to: '/products', label: 'See our tools' },
+}: CallToActionProps) {
+  const scopeHref = mailto('general', subject)
+
   return (
-    <section className="container-page py-20">
-      <Reveal className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-navy-800/70 to-ink-800/70 px-6 py-14 text-center shadow-card sm:px-12">
-        <div
-          className="pointer-events-none absolute inset-0 bg-grid-faint opacity-20 [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Let's build a more secure digital environment.
+    <section
+      className="relative isolate overflow-hidden border-t border-line"
+      aria-labelledby="cta-title"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(38%_40%_at_78%_50%,rgba(99,208,25,0.10),transparent_100%)]"
+        aria-hidden="true"
+      />
+      <Reveal className="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[4vw] lg:py-28">
+        <div>
+          <h2
+            id="cta-title"
+            className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl lg:text-6xl"
+          >
+            {title}
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-400">
-            Connect with TriOpSecurity to discuss your cybersecurity requirements, explore
-            our solutions, or learn more about our services.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to="/products" size="lg">
-              Explore Products <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button to="/contact" variant="secondary" size="lg">
-              Contact Us
-            </Button>
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-400">{body}</p>
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {scopeHref ? (
+              <Button href={scopeHref} size="lg" className="px-7 py-4 text-lg">
+                <Mail className="h-5 w-5" aria-hidden="true" /> Email us to scope a test
+              </Button>
+            ) : (
+              <Button to="/contact" size="lg" className="px-7 py-4 text-lg">
+                Contact us
+              </Button>
+            )}
+            {secondary && (
+              <Button
+                to={secondary.to}
+                variant="secondary"
+                size="lg"
+                className="px-7 py-4 text-lg"
+              >
+                {secondary.label} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Button>
+            )}
           </div>
+          {company.email && (
+            <p className="text-sm text-slate-500">
+              Or write to{' '}
+              <a
+                href={`mailto:${company.email}`}
+                className="text-slate-300 underline hover:text-accent-soft"
+              >
+                {company.email}
+              </a>
+            </p>
+          )}
         </div>
       </Reveal>
     </section>

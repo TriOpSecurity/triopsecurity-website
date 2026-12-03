@@ -50,8 +50,8 @@ export const STATUS_META: Record<
   },
   'in-development': {
     label: 'In Development',
-    dot: 'bg-sky-400',
-    badge: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
+    dot: 'bg-slate-400',
+    badge: 'text-slate-300 bg-slate-500/10 border-dashed border-slate-500/50',
   },
   planned: {
     label: 'Planned',

@@ -30,6 +30,18 @@
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ink-950 rounded-sm;
   }
 
+  html {
+    scrollbar-color: #1e2a22 #05070a;
+    caret-color: #63d019;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #05070a; }
+  ::-webkit-scrollbar-thumb { background: #1e2a22; border: 2px solid #05070a; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2b6a1a; }
+
+  a { text-underline-offset: 0.2em; }
+
   ::selection {
     background: rgba(99, 208, 25, 0.22);
     color: #f8fafc;
@@ -37,8 +49,10 @@
 }
 
 @layer components {
+  /* Full-width page frame: content runs edge to edge on laptops, with fluid
+     side gutters. Capped only on very wide monitors so lines stay readable. */
   .container-page {
-    @apply container mx-auto px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[2200px] px-5 sm:px-8 lg:px-[3.5vw];
   }
 
   .surface {
@@ -47,6 +61,39 @@
 
   .eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-accent-soft;
+  }
+
+  /* Home hero: 64px measuring grid faded at the edges, glow behind the emblem. */
+  .hero-grid {
+    background:
+      radial-gradient(55% 65% at 76% 50%, rgba(99, 208, 25, 0.16), transparent 62%),
+      linear-gradient(to bottom, transparent calc(100% - 1px), rgba(170, 200, 160, 0.07) 0) 0 0 / 100% 64px,
+      linear-gradient(to right, transparent calc(100% - 1px), rgba(170, 200, 160, 0.07) 0) 0 0 / 64px 100%;
+    mask-image: radial-gradient(120% 100% at 60% 40%, #000 55%, transparent 100%);
+  }
+
+  .page-grid-plain {
+    background:
+      linear-gradient(to bottom, transparent calc(100% - 1px), rgba(170, 200, 160, 0.05) 0) 0 0 / 100% 64px,
+      linear-gradient(to right, transparent calc(100% - 1px), rgba(170, 200, 160, 0.05) 0) 0 0 / 64px 100%;
+    mask-image: linear-gradient(to bottom, #000, transparent 90%);
+  }
+
+  .hero-orb__rings {
+    border: 1px solid rgba(99, 208, 25, 0.16);
+    box-shadow:
+      0 0 0 clamp(24px, 3vw, 44px) rgba(99, 208, 25, 0.035),
+      0 0 0 clamp(56px, 6.5vw, 96px) rgba(99, 208, 25, 0.02),
+      inset 0 0 120px rgba(99, 208, 25, 0.16);
+  }
+
+  .hero-orb__emblem {
+    filter: drop-shadow(0 18px 40px rgba(99, 208, 25, 0.38));
+    animation: hero-float 7s ease-in-out infinite;
+  }
+
+  @keyframes hero-float {
+    50% { transform: translateY(-12px); }
   }
 
   .link-muted {

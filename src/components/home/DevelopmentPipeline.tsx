@@ -10,7 +10,6 @@ export function DevelopmentPipeline() {
     <section className="border-t border-line bg-ink-900/40">
       <div className="container-page py-20">
         <SectionHeading
-          eyebrow="Our Tools"
           title="Tools we're building"
           description="We build our own offensive security tools and use them in our testing. All three are in active development and not yet released. Each status is updated as the tool matures."
         />

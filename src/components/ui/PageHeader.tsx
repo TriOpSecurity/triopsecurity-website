@@ -1,50 +1,42 @@
-import { lazy, Suspense, useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { cn } from '@/lib/cn'
-import DecryptedText from './reactbits/DecryptedText'
-
-// Brand accent — electric green from tailwind.config.js (accent.DEFAULT).
-const ACCENT = '#63d019'
-
-// Desktop-only decorative canvas; loaded lazily so it never blocks first paint.
-const Topography = lazy(() => import('./reactbits/Topography'))
+import { onIntroDone } from '@/lib/intro'
 
 interface PageHeaderProps {
+  /** Deprecated: no longer rendered. The heading carries its own weight. */
   eyebrow?: string
   title: string
   description?: ReactNode
   children?: ReactNode
-  /**
-   * Sober header with no topographic background and no decrypt effect — used
-   * for legal and utility pages where a restrained look is more appropriate.
-   */
+  /** Quieter header for legal and utility pages: no glow, smaller title. */
   plain?: boolean
 }
 
-export function PageHeader({
-  eyebrow,
-  title,
-  description,
-  children,
-  plain = false,
-}: PageHeaderProps) {
-  const scope = useRef<HTMLDivElement>(null)
+/**
+ * Inner-page header in the home hero's language: the faint measuring grid,
+ * a green glow on the right, and a large left-aligned title that rises into
+ * place once the logo intro (if any) hands off.
+ */
+export function PageHeader({ title, description, children, plain = false }: PageHeaderProps) {
+  const scope = useRef<HTMLElement>(null)
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      // Animate only when motion is welcome; under reduced-motion we add
-      // nothing, leaving every element at its natural, visible state.
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.ph-reveal', {
-          autoAlpha: 0,
-          y: 18,
-          duration: 0.6,
-          ease: 'power3.out',
-          stagger: 0.1,
-          delay: 0.05,
-        })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+        tl.from('.ph-line', { yPercent: 105, duration: 1, stagger: 0.08 }).from(
+          '.ph-fade',
+          { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 },
+          '-=0.7',
+        )
+        const stop = onIntroDone(() => tl.play())
+        return () => {
+          stop()
+          tl.kill()
+        }
       })
       return () => mm.revert()
     },
@@ -52,63 +44,39 @@ export function PageHeader({
   )
 
   return (
-    <section className="relative overflow-hidden border-b border-line">
-      {/* Desktop: subtle animated topography (skipped on plain headers). */}
-      {!plain && (
-        <div
-          className="pointer-events-none absolute inset-0 hidden md:block"
-          aria-hidden="true"
-        >
-          <Suspense fallback={null}>
-            <Topography
-              color={ACCENT}
-              opacity={0.18}
-              mouseInteraction={false}
-              className="h-full w-full"
-              style={{ width: '100%', height: '100%' }}
-            />
-          </Suspense>
-        </div>
-      )}
-
-      {/* Faint grid — the mobile fallback (and the full background on plain headers). */}
+    <section ref={scope} className="relative isolate overflow-hidden border-b border-line">
       <div
         className={cn(
-          'pointer-events-none absolute inset-0 bg-grid-faint opacity-[0.4] [background-size:40px_40px]',
-          !plain && 'md:hidden',
+          'pointer-events-none absolute inset-0 -z-10',
+          plain ? 'page-grid-plain' : 'hero-grid',
         )}
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
-        aria-hidden="true"
-      />
 
-      <div className="container-page relative py-16 sm:py-20">
-        <div ref={scope} className="max-w-3xl">
-          {eyebrow && <p className="eyebrow mb-4 ph-reveal">{eyebrow}</p>}
-          <h1 className={cn('text-3xl font-bold sm:text-4xl lg:text-5xl', plain && 'ph-reveal')}>
-            {plain ? (
-              title
-            ) : (
-              <DecryptedText
-                text={title}
-                animateOn="view"
-                sequential
-                speed={55}
-                maxIterations={14}
-                revealDirection="start"
-                scrambleColor={ACCENT}
-              />
-            )}
-          </h1>
-          {description && (
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400 ph-reveal">
-              {description}
-            </p>
+      <div
+        className={cn(
+          'container-page',
+          plain ? 'py-14 lg:py-20' : 'flex min-h-[40vh] flex-col justify-end py-16 lg:py-20',
+        )}
+      >
+        <h1
+          className={cn(
+            'max-w-[18ch] font-extrabold tracking-[-0.04em] text-slate-50',
+            plain
+              ? 'text-4xl leading-[1.08] sm:text-5xl'
+              : 'text-[clamp(2.5rem,5vw,5.25rem)] leading-[1.03]',
           )}
-          {children && <div className="mt-8 ph-reveal">{children}</div>}
-        </div>
+        >
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span className="ph-line block">{title}</span>
+          </span>
+        </h1>
+        {description && (
+          <p className="ph-fade mt-6 max-w-[62ch] text-lg leading-relaxed text-slate-400 lg:text-xl">
+            {description}
+          </p>
+        )}
+        {children && <div className="ph-fade mt-8">{children}</div>}
       </div>
     </section>
   )

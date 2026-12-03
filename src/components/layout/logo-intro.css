@@ -1,0 +1,150 @@
+/* Animated logo intro. Timeline (ms):
+   0–800 spark · 300–1300 outline draws · 1200–1650 chrome emblem resolves ·
+   1550–2250 light sweep · 1600–2250 wordmark revealed left to right ·
+   2150 tagline · 2550 hand-off: the wordmark flies onto the navbar logo
+   (driven from LogoIntro.tsx) while the emblem, tagline and backdrop clear. */
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.logo-intro__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 45% at 50% 48%, rgba(99, 208, 25, 0.12), transparent 70%),
+    #05070a;
+  transition: opacity 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.05s;
+}
+
+.logo-intro__lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo-intro__mark {
+  position: relative;
+  width: min(220px, 44vw);
+  aspect-ratio: 512 / 429;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.logo-intro__mark svg,
+.logo-intro__mark img,
+.logo-intro__sheen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-intro__spark {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 18px 6px #63d019, 0 0 60px 18px rgba(99, 208, 25, 0.45);
+  opacity: 0;
+  animation: logo-intro-spark 0.75s ease-out 0.05s forwards;
+}
+
+.logo-intro__mark svg {
+  animation: logo-intro-fade 0.3s ease 1.45s forwards;
+}
+
+.logo-intro__mark path {
+  fill: none;
+  stroke: #63d019;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: logo-intro-draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.logo-intro__mark path:nth-child(1) { animation-delay: 0.3s; }
+.logo-intro__mark path:nth-child(2) { animation-delay: 0.42s; }
+.logo-intro__mark path:nth-child(3) { animation-delay: 0.55s; }
+.logo-intro__mark path:nth-child(4) { animation-delay: 0.62s; }
+
+.logo-intro__mark img {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: drop-shadow(0 0 32px rgba(99, 208, 25, 0.45));
+  animation: logo-intro-emblem 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
+}
+
+.logo-intro__sheen {
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  animation: logo-intro-sheen 0.7s ease-in-out 1.55s forwards;
+}
+
+/* The real chrome wordmark, revealed left to right. */
+.logo-intro__word {
+  width: min(400px, 74vw);
+  height: auto;
+  transform-origin: 0 0;
+  clip-path: inset(0 100% 0 0);
+  filter: blur(6px);
+  animation: logo-intro-wipe 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s forwards;
+}
+
+.logo-intro__tag {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #aab3bb;
+  opacity: 0;
+  animation: logo-intro-tag 0.4s ease 2.15s forwards;
+  transition: opacity 0.25s ease;
+}
+
+/* Hand-off: everything but the flying wordmark clears. */
+.logo-intro.is-leaving { cursor: default; }
+.logo-intro.is-leaving .logo-intro__backdrop { opacity: 0; }
+.logo-intro.is-leaving .logo-intro__mark { opacity: 0 !important; transform: translateY(-16px) scale(0.92); }
+.logo-intro.is-leaving .logo-intro__mark * { animation: none; opacity: 0; }
+.logo-intro.is-leaving .logo-intro__tag { animation: none; opacity: 0; }
+
+/* The navbar logo stays hidden until the flying wordmark lands on it. */
+html[data-intro='playing'] header [data-nav-logo] { opacity: 0; }
+
+@keyframes logo-intro-spark {
+  0% { opacity: 0; transform: scale(0.2); }
+  35% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes logo-intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes logo-intro-fade { to { opacity: 0; } }
+@keyframes logo-intro-emblem { to { opacity: 1; transform: none; } }
+@keyframes logo-intro-sheen {
+  0% { opacity: 1; background-position: 120% 0; }
+  100% { opacity: 1; background-position: -30% 0; }
+}
+@keyframes logo-intro-wipe { to { clip-path: inset(0 0 0 0); filter: blur(0); } }
+@keyframes logo-intro-tag { to { opacity: 0.85; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro { display: none; }
+}

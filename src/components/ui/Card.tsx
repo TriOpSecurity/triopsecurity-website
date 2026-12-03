@@ -15,7 +15,7 @@ export function Card({
       className={cn(
         'surface p-6',
         interactive &&
-          'transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-glow',
+          'transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40',
         className,
       )}
     >

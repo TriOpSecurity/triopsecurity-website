@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T11:20:44.733Z",
+        "reason": "User chose Option 3 (category standard) on 2026-12-03 after seeing its live preview, which uses Inter, the site's existing brand face"
+      }
+    ]
+  }
+}

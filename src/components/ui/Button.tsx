@@ -6,11 +6,11 @@ type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 disabled:opacity-50 disabled:pointer-events-none'
+  'inline-flex whitespace-nowrap items-center justify-center gap-2 font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 disabled:opacity-50 disabled:pointer-events-none'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-accent text-ink-950 hover:bg-accent-soft font-semibold shadow-[0_8px_30px_-12px_rgba(99,208,25,0.55)]',
+    'bg-accent text-ink-950 hover:bg-accent-soft font-semibold shadow-[0_10px_24px_-14px_rgba(0,0,0,0.9)]',
   secondary:
     'border border-line bg-ink-800/60 text-slate-100 hover:border-accent/50 hover:text-white',
   ghost: 'text-slate-200 hover:text-accent-soft',

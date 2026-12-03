@@ -5,6 +5,9 @@ import { mainNav } from '@/data/navigation'
 import { Logo } from '@/components/ui/Logo'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
+import { mailto } from '@/data/company'
+
+const scopeHref = mailto('general', 'Security testing enquiry')
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -53,10 +56,10 @@ export function Navbar() {
       </a>
 
       <nav
-        className="container-page flex h-16 items-center justify-between"
+        className="container-page flex h-[72px] items-center justify-between gap-6"
         aria-label="Primary"
       >
-        <Logo />
+        <Logo introTarget />
 
         <div className="hidden items-center gap-7 lg:flex">
           {mainNav.map((item) => (
@@ -78,9 +81,15 @@ export function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <Button to="/products" size="sm">
-            Explore Our Solutions
-          </Button>
+          {scopeHref ? (
+            <Button href={scopeHref} size="sm">
+              Scope a test
+            </Button>
+          ) : (
+            <Button to="/contact" size="sm">
+              Contact us
+            </Button>
+          )}
         </div>
 
         <button
@@ -122,9 +131,15 @@ export function Navbar() {
             </NavLink>
           ))}
           <div className="pt-3">
-            <Button to="/products" className="w-full" size="lg">
-              Explore Our Solutions
-            </Button>
+            {scopeHref ? (
+              <Button href={scopeHref} className="w-full" size="lg">
+                Scope a test
+              </Button>
+            ) : (
+              <Button to="/contact" className="w-full" size="lg">
+                Contact us
+              </Button>
+            )}
           </div>
         </div>
       </div>

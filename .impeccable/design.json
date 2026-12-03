@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T11:28:57.451901+00:00",
+  "title": "Design System: TriOpSecurity",
+  "extensions": {
+    "colorMeta": {
+      "ink-950": {
+        "role": "neutral",
+        "displayName": "Void Ink",
+        "tonalRamp": [
+          "#05070a",
+          "#0a0d10",
+          "#0f1317",
+          "#161b20",
+          "#1e242b",
+          "#3a434c",
+          "#7d8790",
+          "#e6e9ec"
+        ]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "tonalRamp": [
+          "#05070a",
+          "#0a0d10",
+          "#0f1317",
+          "#161b20",
+          "#1e242b",
+          "#3a434c",
+          "#7d8790",
+          "#e6e9ec"
+        ]
+      },
+      "ink-800": {
+        "role": "neutral",
+        "displayName": "Panel Ink",
+        "tonalRamp": [
+          "#05070a",
+          "#0a0d10",
+          "#0f1317",
+          "#161b20",
+          "#1e242b",
+          "#3a434c",
+          "#7d8790",
+          "#e6e9ec"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "tonalRamp": [
+          "#05070a",
+          "#0a0d10",
+          "#0f1317",
+          "#161b20",
+          "#1e242b",
+          "#3a434c",
+          "#7d8790",
+          "#e6e9ec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "rgba(170,200,160,0.04)",
+          "rgba(170,200,160,0.06)",
+          "rgba(170,200,160,0.08)",
+          "rgba(170,200,160,0.10)",
+          "rgba(170,200,160,0.12)",
+          "rgba(170,200,160,0.18)",
+          "rgba(170,200,160,0.28)",
+          "rgba(170,200,160,0.4)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "tonalRamp": [
+          "#0f2306",
+          "#1d420b",
+          "#2b6a1a",
+          "#3f9d16",
+          "#63d019",
+          "#9be23c",
+          "#c9f29a",
+          "#eefbe0"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Lime Readout",
+        "tonalRamp": [
+          "#0f2306",
+          "#1d420b",
+          "#2b6a1a",
+          "#3f9d16",
+          "#63d019",
+          "#9be23c",
+          "#c9f29a",
+          "#eefbe0"
+        ]
+      },
+      "text-heading": {
+        "role": "neutral",
+        "displayName": "Heading White",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "text-body": {
+        "role": "neutral",
+        "displayName": "Body Grey",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Grey",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "text-tertiary": {
+        "role": "neutral",
+        "displayName": "Tertiary Grey",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "chrome-dim": {
+        "role": "neutral",
+        "displayName": "Chrome Dim",
+        "tonalRamp": [
+          "#2a2e32",
+          "#454b51",
+          "#626a72",
+          "#838c95",
+          "#aab3bb",
+          "#c4cad0",
+          "#e0e2e5",
+          "#f4f5f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, two masked lines."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Inner-page h1 and closing CTA heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service rows and report finding titles."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Card and principle titles."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Hero and page ledes, max 54-62ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, max 52-68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav links, footer links, fine print."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Finding IDs, endpoints, step numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-seat",
+        "value": "0 1px 0 0 rgba(170,200,160,0.06) inset, 0 20px 40px -24px rgba(0,0,0,0.75)",
+        "purpose": "Every card and .surface."
+      },
+      {
+        "name": "accent-glow",
+        "value": "0 0 0 1px rgba(99,208,25,0.28), 0 0 40px -8px rgba(99,208,25,0.4)",
+        "purpose": "Hover on interactive capability cards."
+      },
+      {
+        "name": "button-seat",
+        "value": "0 10px 24px -14px rgba(0,0,0,0.9)",
+        "purpose": "Under primary buttons."
+      },
+      {
+        "name": "report-sheet",
+        "value": "0 24px 48px -28px rgba(0,0,0,0.9)",
+        "purpose": "Sample-finding report panel."
+      },
+      {
+        "name": "emblem-glow",
+        "value": "drop-shadow(0 18px 40px rgba(99,208,25,0.38))",
+        "purpose": "Hero emblem (filter)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #05070a, 0 0 0 4px #63d019",
+        "purpose": "Focus-visible on all interactive elements."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "200-300ms ease",
+        "purpose": "Color, border and lift transitions."
+      },
+      {
+        "name": "hero-lines",
+        "value": "expo.out 1.1s, stagger 90ms",
+        "purpose": "Hero headline lines rise from masks after the intro hands off."
+      },
+      {
+        "name": "reveal",
+        "value": "power3.out 0.7s, y 24px, start top 85%",
+        "purpose": "One-time scroll reveals."
+      },
+      {
+        "name": "page-header",
+        "value": "power3.out 0.6s, y 18px, stagger 100ms",
+        "purpose": "Inner page header entrance."
+      },
+      {
+        "name": "intro-flight",
+        "value": "cubic-bezier(0.7, 0, 0.2, 1) 700ms at 2550ms",
+        "purpose": "Intro wordmark flies onto the navbar logo; once per session."
+      },
+      {
+        "name": "emblem-float",
+        "value": "7s ease-in-out infinite, 12px",
+        "purpose": "Hero emblem float; the only loop."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "frame-max",
+        "value": "2200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one green action: scope a test.",
+      "html": "<button class=\"ds-btn-primary\">Scope a test</button>",
+      "css": ".ds-btn-primary{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;background:#63d019;color:#05070a;font-weight:600;font-size:14px;padding:10px 20px;border:0;border-radius:8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.9);cursor:pointer;transition:background-color .2s}.ds-btn-primary:hover{background:#9be23c}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #05070a,0 0 0 4px #63d019}"
+    },
+    {
+      "name": "Hero Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-hero",
+      "description": "Enlarged primary with mail icon, hero and closing CTA.",
+      "html": "<a class=\"ds-btn-hero\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email us to scope a test</a>",
+      "css": ".ds-btn-hero{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;background:#63d019;color:#05070a;font-weight:600;font-size:18px;padding:16px 28px;border-radius:8px;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.9);transition:background-color .2s}.ds-btn-hero:hover{background:#9be23c}.ds-btn-hero:focus-visible{outline:none;box-shadow:0 0 0 2px #05070a,0 0 0 4px #63d019}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink button beside the primary, with trailing arrow.",
+      "html": "<button class=\"ds-btn-secondary\">Our services <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-secondary{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;background:rgba(15,19,23,.6);color:#f1f5f9;font-weight:500;font-size:14px;padding:10px 20px;border:1px solid rgba(170,200,160,.12);border-radius:8px;cursor:pointer;transition:border-color .2s,color .2s}.ds-btn-secondary:hover{border-color:rgba(99,208,25,.5);color:#fff}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 2px #05070a,0 0 0 4px #63d019}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Product status pill; dashed means in development.",
+      "html": "<span class=\"ds-badge ds-badge--dev\"><i></i>In Development</span> <span class=\"ds-badge ds-badge--test\"><i></i>In Testing</span>",
+      "css": ".ds-badge{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;border:1px solid;border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:500}.ds-badge i{width:6px;height:6px;border-radius:9999px}.ds-badge--dev{color:#cbd5e1;background:rgba(100,116,139,.1);border-style:dashed;border-color:rgba(100,116,139,.5)}.ds-badge--dev i{background:#94a3b8}.ds-badge--test{color:#fcd34d;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)}.ds-badge--test i{background:#fbbf24}"
+    },
+    {
+      "name": "Product Card (in development)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Translucent ink card with icon tile; dashed outline while unreleased.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__top\"><span class=\"ds-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg></span><span class=\"ds-badge ds-badge--dev\"><i></i>In Development</span></div><h3>VAPT Platform</h3><p>Scope, track and report penetration tests in one place.</p></article>",
+      "css": ".ds-card{font-family:Inter,system-ui,sans-serif;max-width:360px;background:rgba(15,19,23,.5);border:1px dashed rgba(71,85,105,.7);border-radius:12px;padding:24px;box-shadow:0 1px 0 0 rgba(170,200,160,.06) inset,0 20px 40px -24px rgba(0,0,0,.75);transition:border-color .3s}.ds-card:hover{border-color:rgba(99,208,25,.4)}.ds-card__top{display:flex;justify-content:space-between;align-items:flex-start}.ds-tile{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1px solid rgba(170,200,160,.12);background:rgba(22,27,32,.7);color:#9be23c}.ds-card h3{margin:16px 0 0;font-size:18px;font-weight:600;color:#f8fafc}.ds-card p{margin:8px 0 0;font-size:14px;line-height:1.625;color:#94a3b8}.ds-badge{display:inline-flex;align-items:center;gap:6px;border:1px dashed rgba(100,116,139,.5);border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:500;color:#cbd5e1;background:rgba(100,116,139,.1)}.ds-badge i{width:6px;height:6px;border-radius:9999px;background:#94a3b8}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Full-width 72px bar, active link lime with green underline.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav__logo\">TriOpSecurity</span><div class=\"ds-nav__links\"><a class=\"is-active\" href=\"#\">Home</a><a href=\"#\">Services</a><a href=\"#\">Products</a><a href=\"#\">About</a></div><a class=\"ds-nav__cta\" href=\"#\">Scope a test</a></nav>",
+      "css": ".ds-nav{font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 32px;background:rgba(5,7,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(170,200,160,.12)}.ds-nav__logo{font-weight:700;color:#e0e2e5;letter-spacing:-.01em}.ds-nav__links{display:flex;gap:28px}.ds-nav__links a{position:relative;padding:8px 4px;font-size:14px;font-weight:500;color:#cbd5e1;text-decoration:none;transition:color .2s}.ds-nav__links a:hover{color:#fff}.ds-nav__links a.is-active{color:#9be23c}.ds-nav__links a.is-active::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:9999px;background:#63d019}.ds-nav__cta{background:#63d019;color:#05070a;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;text-decoration:none}.ds-nav__cta:hover{background:#9be23c}"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "refersTo": "service-row",
+      "description": "Ruled three-column row instead of a card.",
+      "html": "<a class=\"ds-row\" href=\"#\"><h3>Web application testing</h3><p>Manual testing of authentication, access control and business logic.</p><span>Details &#8599;</span></a>",
+      "css": ".ds-row{font-family:Inter,system-ui,sans-serif;display:grid;grid-template-columns:4fr 6fr auto;gap:12px 3vw;align-items:baseline;padding:28px 0;border-bottom:1px solid rgba(170,200,160,.12);text-decoration:none;transition:background-color .2s}.ds-row:hover{background:rgba(255,255,255,.02)}.ds-row h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f8fafc;transition:color .2s}.ds-row p{margin:0;font-size:16px;line-height:1.625;color:#cbd5e1}.ds-row span{font-size:14px;font-weight:500;color:#94a3b8}.ds-row:hover h3,.ds-row:hover span{color:#9be23c}"
+    },
+    {
+      "name": "Sample Finding Header",
+      "kind": "custom",
+      "refersTo": "sample-finding",
+      "description": "Report panel header: severity, mono ID, validated check.",
+      "html": "<div class=\"ds-finding\"><span class=\"ds-sev\">High</span><span class=\"ds-id\">Finding F-03</span><span class=\"ds-ok\">Validated manually</span></div>",
+      "css": ".ds-finding{font-family:Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:center;background:#05070a;border:1px solid rgba(51,65,85,.7);border-radius:12px;padding:16px 24px;box-shadow:0 24px 48px -28px rgba(0,0,0,.9)}.ds-sev{background:rgba(239,68,68,.15);color:#fca5a5;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}.ds-id{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}.ds-ok{margin-left:auto;font-size:14px;font-weight:500;color:#9be23c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Console",
+    "overview": "A near-black room with one green light on. The ground is ink (#05070a) washed by two fixed radial glows, one faint green from the top right and one deep green-charcoal from the top left, so the page never reads as flat black. Against it sit a chrome-silver logo, heavy Inter headings in near-white, and a single electric green that marks what to do next and what has been confirmed. Everything else is grey text and hairline lines.\n\nThe layout fills the screen. Content runs edge to edge on a laptop with fluid side gutters, capped only at 2200px on very wide monitors; there is no centred 1200px column. Sections alternate between open ink and slightly lifted ink-900 bands separated by hairlines, and lean on asymmetric two-column splits (7/5, 5/7, 4/8) with a 4vw gap rather than card grids.\n\nMotion is reserved and one-directional: a one-time logo intro per browser session that hands off onto the navbar logo, then content that rises into place once as it enters the viewport. Nothing loops except the slow float of the hero emblem. Every animation is skipped entirely under reduced motion.",
+    "keyCharacteristics": [
+      "Near-black ink ground with fixed, low-opacity green radial glows.",
+      "One accent (#63d019) for primary actions, active nav and validated states; a brighter lime (#9be23c) for green text and icons.",
+      "Chrome-silver raster logo, never redrawn in type.",
+      "Inter at heavy weights with tight negative tracking; JetBrains Mono only for technical strings.",
+      "Full-width frame with fluid gutters and 4vw column gaps.",
+      "Hairline borders (12% green-grey) carry structure; dashed borders mean \"in development\"."
+    ],
+    "rules": [
+      {
+        "name": "The One Light Rule",
+        "body": "Green is the only hue in the brand. It marks the primary action, the current place, and the confirmed state. Do not introduce a second accent; status and severity colors exist only inside their badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Green Is Lime Rule",
+        "body": "When green is text or an icon under 20px, use Lime Readout (#9be23c); Signal Green is for fills, rules, rings and large display type.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading Carries Itself Rule",
+        "body": "Section and page headings stand alone: no eyebrow, kicker or overline label above them. The `eyebrow` prop on SectionHeading and PageHeader is deprecated and renders nothing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tighter As Larger Rule",
+        "body": "Tracking tightens as size grows: -0.01em at card titles, -0.02em at titles, -0.03em at section heads, -0.035em at page heads, -0.04em at the hero.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Means Brand Rule",
+        "body": "A green glow appears only behind the logo emblem, behind headers and CTAs as a soft radial wash, or as a hover response. Never use it as a resting outline on content.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Means Unfinished Rule",
+        "body": "A dashed border marks something not yet released: the In Development status badge and in-development product cards. Solid borders are for everything shipped. Do not use dashed borders decoratively.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep Signal Green (#63d019) as the only brand hue: primary buttons, active nav, focus rings, confirmed states and glows.",
+      "**Do** use Lime Readout (#9be23c) for green text and small icons on dark.",
+      "**Do** run content in `.container-page`: full width with 20px / 32px / 3.5vw gutters, capped at 2200px.",
+      "**Do** split sections asymmetrically (7/5, 5/7, 4/8) with a 4vw gap on large screens.",
+      "**Do** separate sections with hairline borders (rgba(170,200,160,0.12)) and alternating ink-900 bands.",
+      "**Do** mark unreleased products with a dashed border and the In Development badge.",
+      "**Do** tighten heading tracking as size grows, down to -0.04em at the hero.",
+      "**Do** gate every animation behind `prefers-reduced-motion: no-preference` and play each entrance only once."
+    ],
+    "donts": [
+      "**Don't** put an eyebrow, kicker or uppercase overline label above headings.",
+      "**Don't** wrap the page in a centred 1200px column.",
+      "**Don't** add a second accent color or use status/severity colors outside their badges.",
+      "**Don't** use dashed borders for anything that is not in development.",
+      "**Don't** redraw the logo in type; use the supplied chrome wordmark and emblem artwork.",
+      "**Don't** replay the logo intro within a session or start hero motion before it hands off."
+    ]
+  }
+}

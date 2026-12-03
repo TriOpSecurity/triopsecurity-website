@@ -1,35 +1,37 @@
 import { principles } from '@/data/capabilities'
-import { getIcon } from '@/lib/icons'
-import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Reveal } from '@/components/ui/Reveal'
 
+/** Principles as a plain two-column list: commitments, not feature tiles. */
 export function WhyUs() {
   return (
-    <section className="relative border-y border-line bg-ink-900/40">
-      <div className="container-page py-20">
-        <SectionHeading
-          eyebrow="Why TriOpSecurity"
-          title="Principles that guide our work"
-          description="We present these as commitments that shape how we build tools and run engagements — not as performance claims."
-        />
-        <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {principles.map((p, i) => {
-            const Icon = getIcon(p.icon)
-            return (
-              <Reveal key={p.title} delay={i * 0.05} className="flex gap-4">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent-soft">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold">{p.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                    {p.description}
-                  </p>
-                </div>
-              </Reveal>
-            )
-          })}
+    <section className="container-page py-20 lg:py-28" aria-labelledby="principles-title">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw]">
+        <div className="max-w-md">
+          <h2
+            id="principles-title"
+            className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl"
+          >
+            How we work
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-slate-400 lg:text-lg">
+            Commitments that shape how we run every engagement, not performance claims.
+          </p>
         </div>
+
+        <Reveal as="div">
+          <dl className="grid gap-x-[3vw] sm:grid-cols-2">
+            {principles.map((p) => (
+              <div key={p.title} className="border-t border-line py-6">
+                <dt className="text-lg font-semibold tracking-[-0.01em] text-slate-50">
+                  {p.title}
+                </dt>
+                <dd className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-slate-400">
+                  {p.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   )

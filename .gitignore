@@ -9,3 +9,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.tsbuildinfo
+
+# Design working files (screenshots, previews, mocks)
+.playwright-mcp/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/preview/
+.impeccable/build/

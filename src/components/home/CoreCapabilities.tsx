@@ -11,7 +11,7 @@ export function CoreCapabilities() {
       <SectionHeading
         eyebrow="Core Capabilities"
         title="Where we focus"
-        description="A spread of offensive security capabilities — some available today, others actively in development. Each links to the relevant solution or service."
+        description="The areas we test, and build our own tools for. Each one links to the related service or tool."
       />
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.map((cap, i) => {

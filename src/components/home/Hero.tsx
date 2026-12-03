@@ -1,127 +1,104 @@
-import { lazy, Suspense, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowRight, Mail } from 'lucide-react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { company } from '@/data/company'
+import { mailto } from '@/data/company'
 import { Button } from '@/components/ui/Button'
-import { NetworkVisual } from '@/components/ui/NetworkVisual'
-import { Reveal } from '@/components/ui/Reveal'
-import DecryptedText from '@/components/ui/reactbits/DecryptedText'
-import StarBorder from '@/components/ui/reactbits/StarBorder'
+import { onIntroDone } from '@/lib/intro'
+import emblem from '@/assets/logo-emblem.png'
 
-// Brand accent — electric green from tailwind.config.js (accent.DEFAULT).
-const ACCENT = '#63d019'
+const scopeHref = mailto('general', 'Security testing enquiry')
 
-// Topography is heavy (canvas animation) and desktop-only, so load it lazily.
-const Topography = lazy(() => import('@/components/ui/reactbits/Topography'))
-
+/**
+ * Full-bleed home hero: headline and actions on the left, the ringed emblem
+ * on the right, over a faint measuring grid. The entrance waits for the logo
+ * intro to finish so the two never play over each other.
+ */
 export function Hero() {
-  const scope = useRef<HTMLDivElement>(null)
+  const scope = useRef<HTMLElement>(null)
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-
-      // Only animate when the visitor hasn't asked for reduced motion.
-      // In the reduced-motion case we add nothing, so every element stays at
-      // its natural, fully-visible state.
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-reveal', {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.6,
-          ease: 'power3.out',
-          stagger: 0.12,
-          delay: 0.1,
-        })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+        tl.from('.hero-line', { yPercent: 105, duration: 1.1, stagger: 0.09 })
+          .from('.hero-fade', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, '-=0.75')
+          .from(
+            '.hero-orb',
+            { autoAlpha: 0, scale: 0.92, filter: 'blur(12px)', duration: 1.4 },
+            0.1,
+          )
+        const stop = onIntroDone(() => tl.play())
+        return () => {
+          stop()
+          tl.kill()
+        }
       })
-
       return () => mm.revert()
     },
     { scope },
   )
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Desktop: animated topographic background at ~25% opacity. */}
-      <div
-        className="pointer-events-none absolute inset-0 hidden md:block"
-        aria-hidden="true"
-      >
-        <Suspense fallback={null}>
-          <Topography
-            color={ACCENT}
-            opacity={0.25}
-            mouseInteraction={false}
-            className="h-full w-full"
-            style={{ width: '100%', height: '100%' }}
-          />
-        </Suspense>
-      </div>
+    <section
+      ref={scope}
+      className="relative isolate overflow-hidden border-b border-line"
+      aria-labelledby="hero-title"
+    >
+      {/* Measuring grid, faded toward the edges, with a green glow behind the emblem. */}
+      <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      {/* Mobile fallback: the original faint grid. */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-faint opacity-30 [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)] md:hidden"
-        aria-hidden="true"
-      />
-
-      <div className="container-page relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
-        <div ref={scope}>
-          <p className="eyebrow mb-5 hero-reveal">
-            <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent" />
-            Offensive Security · VAPT
-          </p>
-          <h1 className="text-balance text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
-            <DecryptedText
-              text="Discover Risks."
-              animateOn="view"
-              sequential
-              speed={55}
-              maxIterations={16}
-              revealDirection="start"
-              scrambleColor={ACCENT}
-            />
-            <br />
-            <DecryptedText
-              text="Validate Exposure."
-              animateOn="view"
-              sequential
-              speed={55}
-              maxIterations={16}
-              revealDirection="start"
-              scrambleColor={ACCENT}
-            />
-            <br />
-            <span className="bg-gradient-to-r from-accent-soft to-accent-deep bg-clip-text text-transparent">
-              Strengthen Security.
+      <div className="container-page grid min-h-[calc(100svh-72px)] content-center items-center gap-8 py-12 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-[4vw] lg:py-20">
+        <div>
+          <h1
+            id="hero-title"
+            className="text-[clamp(2.75rem,5.6vw,6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-50"
+          >
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="hero-line block">Find the gaps</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="hero-line block text-accent">before attackers do.</span>
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400 hero-reveal">
-            {company.description}
+
+          <p className="hero-fade mt-7 max-w-[54ch] text-lg leading-relaxed text-slate-400 lg:text-xl">
+            Manual, validated security testing for web apps, APIs and networks, backed by
+            tools we build in-house. Always authorized and scope‑bound.
           </p>
-          <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center hero-reveal">
-            <StarBorder
-              as={Link}
-              to="/products"
-              color={ACCENT}
-              className="text-base font-semibold text-white"
-            >
-              Explore Our Solutions
-              <ArrowRight className="h-4 w-4" />
-            </StarBorder>
-            <Button to="/services" variant="secondary" size="lg">
-              Our Services
+
+          <div className="hero-fade mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            {scopeHref ? (
+              <Button href={scopeHref} size="lg" className="px-7 py-4 text-lg">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+                Email us to scope a test
+              </Button>
+            ) : (
+              <Button to="/contact" size="lg" className="px-7 py-4 text-lg">
+                Contact us to scope a test
+              </Button>
+            )}
+            <Button to="/services" variant="secondary" size="lg" className="px-7 py-4 text-lg">
+              Our services <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
-          <p className="mt-6 text-sm text-slate-500 hero-reveal">
-            Offensive testing is performed only with authorization and an agreed scope.
+
+          <p className="hero-fade mt-6 text-sm text-slate-500">
+            Pricing is based on scope. Testing starts only after written authorization.
           </p>
         </div>
 
-        <Reveal immediate delay={0.15} className="order-first lg:order-last">
-          <NetworkVisual />
-        </Reveal>
+        <div className="hero-orb relative order-first mx-auto grid aspect-square w-44 place-items-center sm:w-56 lg:order-none lg:w-[min(36vw,560px)]">
+          <div className="hero-orb__rings absolute inset-0 rounded-full" aria-hidden="true" />
+          <img
+            src={emblem}
+            alt=""
+            className="hero-orb__emblem relative w-[46%] select-none"
+            draggable={false}
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
   )

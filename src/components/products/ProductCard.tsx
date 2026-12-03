@@ -3,6 +3,7 @@ import type { Product } from '@/data/products'
 import { mailto } from '@/data/company'
 import { getIcon } from '@/lib/icons'
 import { StatusBadge } from '@/components/ui/Badge'
+import { cn } from '@/lib/cn'
 
 /** Compact product card for listings (home pipeline + catalogue grid). */
 export function ProductCard({ product }: { product: Product }) {
@@ -12,7 +13,13 @@ export function ProductCard({ product }: { product: Product }) {
     : null
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-line bg-ink-800/50 p-6 shadow-card transition-all duration-300 hover:border-accent/40">
+    <article
+      className={cn(
+        'flex h-full flex-col rounded-xl border border-line bg-ink-800/50 p-6 shadow-card transition-colors duration-300 hover:border-accent/40 lg:p-7',
+        // Dashed outline = not released yet; solid is reserved for available tools.
+        product.status === 'in-development' && 'border-dashed border-slate-600/70',
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-ink-700/70 text-accent-soft">
           <Icon className="h-5 w-5" />

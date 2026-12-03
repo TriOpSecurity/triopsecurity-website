@@ -1,11 +1,11 @@
-import { CheckCircle2, ShieldAlert } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { services } from '@/data/services'
 import { mailto } from '@/data/company'
-import { getIcon } from '@/lib/icons'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
+import { CallToAction } from '@/components/home/CallToAction'
 
 export function Services() {
   useDocumentMeta({
@@ -17,110 +17,94 @@ export function Services() {
   return (
     <>
       <PageHeader
-        eyebrow="Services"
-        title="Cybersecurity services"
-        description="Hands-on, authorized security testing and advisory services. We scope each engagement with you and work only within an agreed, authorized boundary."
-      />
+        title="What we test, and how"
+        description="Hands-on, authorized security testing and advisory work. We scope every engagement with you and stay inside the boundary you sign off."
+      >
+        <p className="max-w-[62ch] text-base leading-relaxed text-slate-300">
+          <span className="font-semibold text-slate-50">Authorized testing only.</span> We
+          never test a system without written permission and an agreed scope.
+        </p>
+      </PageHeader>
 
-      {/* Authorization notice */}
-      <div className="container-page pt-10">
-        <Reveal className="flex items-start gap-3 rounded-xl border border-accent/25 bg-accent/5 px-5 py-4">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-accent-soft" />
-          <p className="text-sm leading-relaxed text-slate-300">
-            <span className="font-semibold text-slate-100">Authorized testing only.</span>{' '}
-            All offensive security testing is conducted strictly with appropriate
-            authorization and a clearly agreed scope. We do not test systems without written
-            permission.
-          </p>
-        </Reveal>
-      </div>
-
-      <section className="container-page py-14">
-        <div className="space-y-6">
+      <section className="container-page py-8 lg:py-12" aria-label="Services">
+        <ol>
           {services.map((s, i) => {
-            const Icon = getIcon(s.icon)
             const contactMail = mailto('services', `Service enquiry — ${s.title}`)
             return (
-              <Reveal as="div" key={s.id} delay={i * 0.03}>
-                <article
-                  id={s.id}
-                  className="scroll-mt-24 rounded-2xl border border-line bg-ink-800/50 p-6 shadow-card sm:p-8"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-ink-700/70 text-accent-soft">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <h2 className="text-xl font-bold">{s.title}</h2>
-                      <p className="mt-1 text-sm text-slate-400">{s.summary}</p>
+              <li key={s.id} id={s.id} className="scroll-mt-28 border-b border-line last:border-b-0">
+                <Reveal className="grid gap-8 py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw] lg:py-20">
+                  <div className="lg:sticky lg:top-28 lg:self-start">
+                    <p className="font-mono text-sm text-slate-500">
+                      {String(i + 1).padStart(2, '0')}
+                    </p>
+                    <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-slate-50 lg:text-4xl">
+                      {s.title}
+                    </h2>
+                    <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-slate-400">
+                      {s.summary}
+                    </p>
+                    <div className="mt-8">
+                      {contactMail ? (
+                        <Button href={contactMail} variant="secondary" size="sm">
+                          <Mail className="h-4 w-4" aria-hidden="true" /> Ask about this
+                        </Button>
+                      ) : (
+                        <Button to="/contact" variant="secondary" size="sm">
+                          Contact us
+                        </Button>
+                      )}
                     </div>
                   </div>
 
-                  <p className="mt-5 text-base leading-relaxed text-slate-300">
-                    {s.description}
-                  </p>
+                  <div>
+                    <p className="max-w-[68ch] text-lg leading-relaxed text-slate-300">
+                      {s.description}
+                    </p>
 
-                  <div className="mt-6 grid gap-6 lg:grid-cols-3">
-                    <div>
-                      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-                        Scope examples
-                      </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                        {s.scopeExamples.map((x) => (
-                          <li key={x} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-soft" />
-                            {x}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-                        Deliverables
-                      </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-slate-300">
-                        {s.deliverables.map((d) => (
-                          <li key={d} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-                        Engagement approach
-                      </h3>
-                      <ol className="mt-3 space-y-2 text-sm text-slate-400">
-                        {s.approach.map((step, idx) => (
-                          <li key={step} className="flex items-start gap-2.5">
-                            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line text-xs font-medium text-accent-soft">
-                              {idx + 1}
-                            </span>
-                            {step}
-                          </li>
-                        ))}
-                      </ol>
+                    <div className="mt-10 grid gap-10 border-t border-line pt-10 md:grid-cols-3 md:gap-8">
+                      <div>
+                        <h3 className="text-base font-semibold text-slate-100">What's in scope</h3>
+                        <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-400">
+                          {s.scopeExamples.map((x) => (
+                            <li key={x}>{x}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-base font-semibold text-slate-100">You receive</h3>
+                        <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-400">
+                          {s.deliverables.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-base font-semibold text-slate-100">How it runs</h3>
+                        <ol className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-400">
+                          {s.approach.map((step, idx) => (
+                            <li key={step} className="flex gap-3">
+                              <span className="w-4 shrink-0 font-mono text-sm text-accent-soft">
+                                {idx + 1}
+                              </span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
                     </div>
                   </div>
-
-                  <div className="mt-7 border-t border-line pt-6">
-                    {contactMail ? (
-                      <Button href={contactMail} size="sm">
-                        Enquire about {s.title}
-                      </Button>
-                    ) : (
-                      <Button to="/contact" size="sm">
-                        Contact us about this service
-                      </Button>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
+                </Reveal>
+              </li>
             )
           })}
-        </div>
+        </ol>
       </section>
+
+      <CallToAction
+        title="Not sure which test you need?"
+        body="Tell us what you run and what worries you. We'll suggest a scope that fits, and you decide from there."
+        secondary={{ to: '/pricing', label: 'How pricing works' }}
+      />
     </>
   )
 }

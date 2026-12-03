@@ -10,13 +10,15 @@ interface LogoProps {
   asLink?: boolean
   /** 'wordmark' = full horizontal lockup; 'emblem' = icon only. */
   variant?: 'wordmark' | 'emblem'
+  /** Marks the navbar logo as the landing spot for the animated intro. */
+  introTarget?: boolean
 }
 
 /**
  * Official TriOpSecurity logo. Uses the supplied brand artwork (transparent
  * PNG) so it renders identically across the site on dark backgrounds.
  */
-export function Logo({ className, asLink = true, variant = 'wordmark' }: LogoProps) {
+export function Logo({ className, asLink = true, variant = 'wordmark', introTarget = false }: LogoProps) {
   const src = variant === 'emblem' ? emblem : wordmark
   const content = (
     <img
@@ -24,11 +26,12 @@ export function Logo({ className, asLink = true, variant = 'wordmark' }: LogoPro
       alt={`${company.name} logo`}
       className={cn(
         'w-auto select-none',
-        variant === 'emblem' ? 'h-9' : 'h-8 sm:h-9',
+        variant === 'emblem' ? 'h-9' : 'h-9 sm:h-11',
         className,
       )}
       draggable={false}
       decoding="async"
+      {...(introTarget ? { 'data-nav-logo': '' } : {})}
     />
   )
 

@@ -1,11 +1,11 @@
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { Hero } from '@/components/home/Hero'
 import { CompanyIntro } from '@/components/home/CompanyIntro'
-import { CoreCapabilities } from '@/components/home/CoreCapabilities'
 import { DevelopmentPipeline } from '@/components/home/DevelopmentPipeline'
 import { WhyUs } from '@/components/home/WhyUs'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
 import { CallToAction } from '@/components/home/CallToAction'
+import { SampleFinding } from '@/components/home/SampleFinding'
 
 export function Home() {
   useDocumentMeta({
@@ -18,10 +18,10 @@ export function Home() {
     <>
       <Hero />
       <CompanyIntro />
-      <CoreCapabilities />
+      <ServicesPreview />
+      <SampleFinding />
       <DevelopmentPipeline />
       <WhyUs />
-      <ServicesPreview />
       <CallToAction />
     </>
   )

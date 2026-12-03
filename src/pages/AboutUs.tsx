@@ -1,18 +1,17 @@
 import { company } from '@/data/company'
-import { getIcon } from '@/lib/icons'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Reveal } from '@/components/ui/Reveal'
-import { Button } from '@/components/ui/Button'
+import { CallToAction } from '@/components/home/CallToAction'
 
 const approach = [
-  { icon: 'target', title: 'Technical accuracy', text: 'Findings are verified and precise, not speculative.' },
-  { icon: 'shield-check', title: 'Responsible research', text: 'We follow responsible security research practices.' },
-  { icon: 'lock', title: 'Authorized testing', text: 'All offensive work happens within an agreed, authorized scope.' },
-  { icon: 'trending-up', title: 'Continuous improvement', text: 'Our tools and methods evolve as threats change.' },
-  { icon: 'wrench', title: 'Practical remediation', text: 'Guidance is actionable and tailored to your environment.' },
-  { icon: 'file-text', title: 'Transparent communication', text: 'We communicate scope, status, and limitations honestly.' },
+  { title: 'Technical accuracy', text: 'Findings are verified and precise, not speculative.' },
+  { title: 'Responsible research', text: 'We follow responsible security research practices.' },
+  { title: 'Authorized testing', text: 'All offensive work happens within an agreed, authorized scope.' },
+  { title: 'Continuous improvement', text: 'Our tools and methods evolve as threats change.' },
+  { title: 'Practical remediation', text: 'Guidance is actionable and tailored to your environment.' },
+  { title: 'Transparent communication', text: 'We communicate scope, status, and limitations honestly.' },
 ]
 
 /**
@@ -31,136 +30,118 @@ export function AboutUs() {
   return (
     <>
       <PageHeader
-        eyebrow="About Us"
-        title="A cybersecurity startup focused on real exposure"
-        description="TriOpSecurity develops offensive security tools and offers cybersecurity solutions that help organizations understand and reduce their security risk."
+        title="A small team focused on real exposure"
+        description="TriOpSecurity develops offensive-security tools and tests web apps, APIs and networks by hand, so organizations can see where they're actually exposed."
       />
 
-      {/* Overview */}
-      <section className="container-page py-16">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="text-2xl font-bold">Company overview</h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-400">
-              {company.name} is a cybersecurity startup building security tools and offering
-              cybersecurity solutions and services. Our work centres on offensive security —
-              understanding how systems can be attacked so organizations can defend them
-              better.
+      {/* Overview: one statement, then the plain detail */}
+      <section className="container-page py-20 lg:py-28">
+        <Reveal className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[4vw]">
+          <p className="text-2xl font-medium leading-[1.25] tracking-[-0.02em] text-slate-100 sm:text-3xl sm:leading-[1.25] lg:text-[2.6rem] lg:leading-[1.2]">
+            We study how systems get attacked so the people who run them can defend them
+            better.
+          </p>
+          <div className="max-w-[56ch] space-y-4 text-base leading-relaxed text-slate-400 lg:text-lg">
+            <p>
+              {company.name} is an early-stage cybersecurity company. We build our own VAPT
+              and red-teaming tools, and we test websites and applications by hand.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-400">
-              We are an early-stage company. We build our own VAPT and red-teaming tools,
-              and we test websites and applications by hand. Our three tools and our
-              internship program are all still in development, and we say so plainly.
+            <p>
+              Our three tools and our internship program are all still in development, and
+              we say so plainly.
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Mission and vision */}
+      <section className="border-y border-line bg-ink-900/40">
+        <div className="container-page grid gap-12 py-20 md:grid-cols-2 md:gap-[4vw] lg:py-28">
+          <Reveal>
+            <h2 className="text-base font-semibold text-slate-400">Our mission</h2>
+            <p className="mt-4 max-w-[34ch] text-2xl font-medium leading-snug tracking-[-0.015em] text-slate-100 lg:text-3xl">
+              Help organizations understand their security risks through practical tools,
+              responsible testing and clear technical advice.
             </p>
           </Reveal>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Reveal delay={0.1} className="surface p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent-soft">
-                Our mission
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                To help organizations understand their security risks through practical
-                cybersecurity tools, responsible security testing, and actionable technical
-                insights.
-              </p>
-            </Reveal>
-            <Reveal delay={0.15} className="surface p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent-soft">
-                Our vision
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                To contribute to a more secure digital environment by making effective
-                security assessment and risk identification more accessible.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal delay={0.08}>
+            <h2 className="text-base font-semibold text-slate-400">Our vision</h2>
+            <p className="mt-4 max-w-[34ch] text-2xl font-medium leading-snug tracking-[-0.015em] text-slate-100 lg:text-3xl">
+              A safer digital environment, where good security assessment is within reach
+              of more teams.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* Approach */}
-      <section className="border-y border-line bg-ink-900/40">
-        <div className="container-page py-16">
+      <section className="container-page py-20 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw]">
           <SectionHeading
-            eyebrow="Our Approach"
             title="How we work"
-            description="The commitments that shape every tool we build and every engagement we run."
+            description="The commitments behind every tool we build and every engagement we run."
           />
-          <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {approach.map((a, i) => {
-              const Icon = getIcon(a.icon)
-              return (
-                <Reveal key={a.title} delay={i * 0.05} className="flex gap-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent-soft">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold">{a.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{a.text}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
+          <dl className="grid gap-x-10 sm:grid-cols-2">
+            {approach.map((a, i) => (
+              <Reveal key={a.title} delay={i * 0.04} className="border-t border-line py-7">
+                <dt className="text-lg font-semibold text-slate-100">{a.title}</dt>
+                <dd className="mt-2 text-base leading-relaxed text-slate-400">{a.text}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Journey */}
-      <section className="container-page py-16">
-        <SectionHeading
-          eyebrow="Our Journey"
-          title="Where we are"
-          description="As an early-stage company, our story is just beginning. We'll document founding milestones, product releases, and research initiatives here as they happen — no invented dates or history."
-        />
-        <Reveal className="mt-8 surface p-6">
-          <div className="flex items-start gap-4">
-            <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
-            <div>
-              <h3 className="text-base font-semibold">Building our tools and training</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                Bounty Hunter, our VAPT platform, and our attack surface tool are in active
-                development, alongside a 3-month VAPT internship for students and working
-                professionals. We deliver manual security testing services today.
-              </p>
-            </div>
-          </div>
-        </Reveal>
+      {/* Where we are */}
+      <section className="border-t border-line">
+        <div className="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw] lg:py-28">
+          <SectionHeading
+            title="Where we are"
+            description="Our story is just starting. We'll add milestones here as they happen, never invented dates or history."
+          />
+          <Reveal>
+            <ol className="relative border-l border-line pl-8">
+              <li className="relative">
+                <span
+                  className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
+                <p className="font-mono text-sm text-accent-soft">Now</p>
+                <h3 className="mt-2 text-xl font-semibold text-slate-50">
+                  Building our tools and training
+                </h3>
+                <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-slate-400">
+                  Bounty Hunter, our VAPT platform and our attack surface tool are in active
+                  development, alongside a 3-month VAPT internship for students and working
+                  professionals. We deliver manual security testing today.
+                </p>
+              </li>
+            </ol>
+          </Reveal>
+        </div>
       </section>
 
       {/* Team (optional) */}
       {team.length > 0 && (
-        <section className="border-t border-line bg-ink-900/40">
-          <div className="container-page py-16">
-            <SectionHeading eyebrow="Team" title="The people behind TriOpSecurity" />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="border-t border-line">
+          <div className="container-page py-20 lg:py-28">
+            <SectionHeading title="The people behind TriOpSecurity" />
+            <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
               {team.map((m) => (
-                <div key={m.name} className="surface p-6 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-lg font-semibold text-accent-soft">
-                    {m.name.charAt(0)}
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold">{m.name}</h3>
+                <li key={m.name} className="border-t border-line py-6">
+                  <p className="text-lg font-semibold text-slate-50">{m.name}</p>
                   <p className="mt-1 text-sm text-slate-400">{m.role}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
 
-      <section className="container-page py-16">
-        <Reveal className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-ink-800/50 px-6 py-10 text-center">
-          <h2 className="text-2xl font-bold">Work with us</h2>
-          <p className="max-w-xl text-sm text-slate-400">
-            Explore our products and services, or reach out to discuss how we can help.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button to="/products">Explore products</Button>
-            <Button to="/contact" variant="secondary">
-              Contact us
-            </Button>
-          </div>
-        </Reveal>
-      </section>
+      <CallToAction
+        title="Work with us"
+        body="Have something you'd like tested, or want to hear when our tools are ready? Send us a line."
+      />
     </>
   )
 }
