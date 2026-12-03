@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { ScrollManager } from '@/components/layout/ScrollManager'
 import { Home } from '@/pages/Home'
@@ -6,7 +6,6 @@ import { ProductsSolutions } from '@/pages/ProductsSolutions'
 import { Services } from '@/pages/Services'
 import { AboutUs } from '@/pages/AboutUs'
 import { Pricing } from '@/pages/Pricing'
-import { ContactUs } from '@/pages/ContactUs'
 import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
 import { TermsOfUse } from '@/pages/TermsOfUse'
 import { AcceptableUsePolicy } from '@/pages/AcceptableUsePolicy'
@@ -27,7 +26,11 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/contact" element={<ContactUs />} />
+          {/* Contact now lives at the end of the About page. */}
+          <Route
+            path="/contact"
+            element={<Navigate to={{ pathname: '/about', hash: '#contact' }} replace />}
+          />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfUse />} />
           <Route path="/acceptable-use" element={<AcceptableUsePolicy />} />

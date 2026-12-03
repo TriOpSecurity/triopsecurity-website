@@ -7,9 +7,8 @@ export const mainNav: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Services', to: '/services' },
-  { label: 'About Us', to: '/about' },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Contact Us', to: '/contact' },
+  { label: 'About Us', to: '/about' },
 ]
 
 export const legalNav: NavItem[] = [

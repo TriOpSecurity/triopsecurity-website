@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom'
 import { company } from '@/data/company'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Reveal } from '@/components/ui/Reveal'
-import { CallToAction } from '@/components/home/CallToAction'
+import { ContactSection } from '@/components/about/ContactSection'
 
 const approach = [
   { title: 'Technical accuracy', text: 'Findings are verified and precise, not speculative.' },
@@ -24,7 +25,7 @@ export function AboutUs() {
   useDocumentMeta({
     title: 'About Us',
     description:
-      'TriOpSecurity is a cybersecurity startup developing offensive security tools and delivering responsible, authorized security testing and advisory services.',
+      'About TriOpSecurity, a cybersecurity startup developing offensive security tools and delivering authorized security testing, and how to get in touch.',
   })
 
   return (
@@ -32,7 +33,14 @@ export function AboutUs() {
       <PageHeader
         title="A small team focused on real exposure"
         description="TriOpSecurity develops offensive-security tools and tests web apps, APIs and networks by hand, so organizations can see where they're actually exposed."
-      />
+      >
+        <Link
+          to={{ pathname: '/about', hash: '#contact' }}
+          className="text-base font-medium text-accent-soft underline decoration-accent-soft/40 underline-offset-4 hover:decoration-accent-soft"
+        >
+          Get in touch ↓
+        </Link>
+      </PageHeader>
 
       {/* Overview: one statement, then the plain detail */}
       <section className="container-page py-20 lg:py-28">
@@ -138,10 +146,7 @@ export function AboutUs() {
         </section>
       )}
 
-      <CallToAction
-        title="Work with us"
-        body="Have something you'd like tested, or want to hear when our tools are ready? Send us a line."
-      />
+      <ContactSection />
     </>
   )
 }
