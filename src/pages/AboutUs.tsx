@@ -27,7 +27,7 @@ const stats = [
   { value: 3, label: 'In-house tools', text: 'Bounty Hunter, the TriOp VAPT Platform and TriOp ASM.' },
   { value: 3, label: 'Testing tracks', text: 'Networks, web applications and APIs.' },
   { value: 3, label: 'Month internship', text: 'A hands-on VAPT program for new testers.' },
-  { value: 100, suffix: '%', label: 'Findings verified', text: 'Nothing reaches a report until a person has reproduced it.' },
+  { value: 1, label: 'Strategic partner', text: 'Project Hellhound, our open-source offensive research partner.' },
 ]
 
 const statements = [
@@ -131,7 +131,7 @@ export function AboutUs() {
           <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s) => (
               <li key={s.label} className="flex flex-col items-center text-center">
-                <StatRing value={s.value} suffix={s.suffix} />
+                <StatRing value={s.value} />
                 <h3 className="mt-6 text-lg font-semibold text-slate-50">{s.label}</h3>
                 <p className="mt-2 max-w-[28ch] text-base leading-relaxed text-slate-400">{s.text}</p>
               </li>

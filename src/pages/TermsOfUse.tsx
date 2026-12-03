@@ -8,7 +8,7 @@ export function TermsOfUse() {
   return (
     <LegalPage
       title="Terms of Use"
-      lastUpdated="October 2025"
+      lastUpdated="December 2026"
       intro={`The terms that apply to your use of the ${company.name} website.`}
     >
       <LegalSection heading="Acceptance of terms">
@@ -56,6 +56,13 @@ export function TermsOfUse() {
         <p>
           To the extent permitted by law, {company.name} is not liable for any damages
           arising from the use of, or inability to use, this website.
+        </p>
+      </LegalSection>
+      <LegalSection heading="Governing law and jurisdiction">
+        <p>
+          These Terms of Use are governed by the laws of India. Any dispute arising from your
+          use of this website is subject to the exclusive jurisdiction of the competent
+          courts at the place of {company.name}'s registered office in India.
         </p>
       </LegalSection>
       <LegalSection heading="Changes">

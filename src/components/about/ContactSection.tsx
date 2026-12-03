@@ -165,7 +165,8 @@ export function ContactSection() {
 
           <p className="mt-10 max-w-[64ch] text-sm leading-relaxed text-slate-500">
             We don't use a web form. Emailing us keeps your information in your own mail app
-            until you choose to send it, and this website collects no data.
+            until you choose to send it. This website uses no forms, cookies or tracking; our
+            hosting and font providers see only standard technical data such as your IP address.
           </p>
         </Reveal>
       </div>
