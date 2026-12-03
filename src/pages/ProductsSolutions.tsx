@@ -48,13 +48,16 @@ export function ProductsSolutions() {
             <p className="mt-3 text-base text-accent-soft">
               {internship.duration}, for {internship.audience.join(' and ').toLowerCase()}
             </p>
-            {internshipMail && (
-              <div className="mt-8">
-                <Button href={internshipMail} variant="secondary" size="sm">
-                  <Mail className="h-4 w-4" aria-hidden="true" /> Ask about the internship
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/careers" variant="secondary" size="sm">
+                Program details
+              </Button>
+              {internshipMail && (
+                <Button href={internshipMail} variant="ghost" size="sm">
+                  <Mail className="h-4 w-4" aria-hidden="true" /> Ask about it
                 </Button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
           <div>
             <p className="max-w-[68ch] text-lg leading-relaxed text-slate-300">

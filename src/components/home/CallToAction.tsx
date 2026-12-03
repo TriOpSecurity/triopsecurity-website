@@ -11,6 +11,8 @@ interface CallToActionProps {
   subject?: string
   /** Secondary action; defaults to "See our tools". Pass null to hide. */
   secondary?: { to: string; label: string } | null
+  /** Text of the email button. */
+  actionLabel?: string
 }
 
 /** Full-bleed closing band used at the end of every main page: the one next step, email. */
@@ -19,6 +21,7 @@ export function CallToAction({
   body = "Tell us what you want tested. We'll reply with a proposed scope and plan. Pricing is based on scope, and testing starts only after written authorization.",
   subject = 'Security testing enquiry',
   secondary = { to: '/products', label: 'See our tools' },
+  actionLabel = 'Email us to scope a test',
 }: CallToActionProps) {
   const scopeHref = mailto('general', subject)
 
@@ -45,7 +48,7 @@ export function CallToAction({
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {scopeHref ? (
               <Button href={scopeHref} size="lg" className="px-7 py-4 text-lg">
-                <Mail className="h-5 w-5" aria-hidden="true" /> Email us to scope a test
+                <Mail className="h-5 w-5" aria-hidden="true" /> {actionLabel}
               </Button>
             ) : (
               <Button to="/contact" size="lg" className="px-7 py-4 text-lg">

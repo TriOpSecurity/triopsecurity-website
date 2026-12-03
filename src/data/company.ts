@@ -33,6 +33,12 @@ export const company = {
     partnerships: null as string | null,
   },
 
+  /**
+   * Public link of the internship application form (Google Forms).
+   * While null, the Careers page falls back to an email application.
+   */
+  internshipApplyUrl: null as string | null,
+
   /** Optional — leave null until publicly confirmed. */
   phone: null as string | null,
   location: null as string | null,
