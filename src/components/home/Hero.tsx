@@ -6,6 +6,7 @@ import { mailto } from '@/data/company'
 import { Button } from '@/components/ui/Button'
 import { onIntroDone } from '@/lib/intro'
 import emblem from '@/assets/logo-emblem.png'
+import ElectricLogo from '@/components/ui/reactbits/ElectricLogo'
 
 const scopeHref = mailto('general', 'Security testing enquiry')
 
@@ -91,10 +92,30 @@ export function Hero() {
 
         <div className="hero-orb relative order-first mx-auto grid aspect-square w-44 place-items-center sm:w-56 lg:order-none lg:w-[min(36vw,560px)]">
           <div className="hero-orb__rings absolute inset-0 rounded-full" aria-hidden="true" />
+          {/* Electric outline traced from the emblem's own shape, drawn behind it so the glow
+              frames the emblem without washing it out. */}
+          <ElectricLogo
+            src={emblem}
+            className="!absolute inset-0"
+            color="#eaffd6"
+            glowColor="#63d019"
+            scale={0.616}
+            intensity={1.1}
+            glow={1.1}
+            thickness={1.4}
+            strands={3}
+            bend={0.6}
+            crackle={1.2}
+            arcs={0.8}
+            flicker={0.5}
+            speed={1.8}
+            cursorIntensity={0.75}
+            cursorRadius={110}
+          />
           <img
             src={emblem}
             alt=""
-            className="hero-orb__emblem relative w-[46%] select-none"
+            className="hero-orb__emblem pointer-events-none relative w-[68%] select-none"
             draggable={false}
             decoding="async"
           />
