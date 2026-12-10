@@ -1,10 +1,28 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
 import { LogoIntro } from './LogoIntro'
 import DotGrid from '@/components/ui/reactbits/DotGrid'
+import GlowCursor from '@/components/ui/reactbits/GlowCursor'
+
+const FINE_POINTER = '(hover: hover) and (pointer: fine)'
+
+/** True on devices with a mouse or trackpad; false on touch screens. */
+function useFinePointer() {
+  const [fine, setFine] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia(FINE_POINTER)
+    const update = () => setFine(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+  return fine
+}
 
 export function PageLayout({ children }: { children: ReactNode }) {
+  const finePointer = useFinePointer()
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* Site-wide interactive dot field, fixed behind every page. */}
@@ -28,6 +46,23 @@ export function PageLayout({ children }: { children: ReactNode }) {
           intro={false}
         />
       </div>
+      {/* Green light trail that follows the mouse. Above the page and navbar, below the
+          logo intro; never intercepts clicks. Mouse devices only, so touch scrolling
+          doesn't leave streaks. */}
+      {finePointer && (
+        <div className="pointer-events-none fixed inset-0 z-[60] mix-blend-screen" aria-hidden="true">
+          <GlowCursor
+            color="#63d019"
+            intensity={1.1}
+            trailWidth={2.5}
+            linger={1}
+            glow={1}
+            hotspot={0.7}
+            followSpeed={0.6}
+            quality="medium"
+          />
+        </div>
+      )}
       <LogoIntro />
       <Navbar />
       <main id="main-content" className="flex-1 pt-[72px]">
