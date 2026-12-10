@@ -11,7 +11,7 @@ const scopeHref = mailto('general', 'Security testing enquiry')
 
 /**
  * Full-bleed home hero: headline and actions on the left, the ringed emblem
- * on the right, over a faint measuring grid. The entrance waits for the logo
+ * on the right, over the site-wide dot grid. The entrance waits for the logo
  * intro to finish so the two never play over each other.
  */
 export function Hero() {
@@ -46,7 +46,7 @@ export function Hero() {
       className="relative isolate overflow-hidden border-b border-line"
       aria-labelledby="hero-title"
     >
-      {/* Measuring grid, faded toward the edges, with a green glow behind the emblem. */}
+      {/* Green glow behind the emblem. */}
       <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
       <div className="container-page grid min-h-[calc(100svh-72px)] content-center items-center gap-8 py-12 sm:gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-[4vw] lg:py-20">

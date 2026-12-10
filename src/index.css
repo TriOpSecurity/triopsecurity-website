@@ -63,20 +63,15 @@
     @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-accent-soft;
   }
 
-  /* Home hero: 64px measuring grid faded at the edges, glow behind the emblem. */
+  /* Home hero: green glow behind the emblem (the site-wide DotGrid supplies the grid). */
   .hero-grid {
     background:
-      radial-gradient(55% 65% at 76% 50%, rgba(99, 208, 25, 0.16), transparent 62%),
-      linear-gradient(to bottom, transparent calc(100% - 1px), rgba(170, 200, 160, 0.07) 0) 0 0 / 100% 64px,
-      linear-gradient(to right, transparent calc(100% - 1px), rgba(170, 200, 160, 0.07) 0) 0 0 / 64px 100%;
+      radial-gradient(55% 65% at 76% 50%, rgba(99, 208, 25, 0.16), transparent 62%);
     mask-image: radial-gradient(120% 100% at 60% 40%, #000 55%, transparent 100%);
   }
 
   .page-grid-plain {
-    background:
-      linear-gradient(to bottom, transparent calc(100% - 1px), rgba(170, 200, 160, 0.05) 0) 0 0 / 100% 64px,
-      linear-gradient(to right, transparent calc(100% - 1px), rgba(170, 200, 160, 0.05) 0) 0 0 / 64px 100%;
-    mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    background: none;
   }
 
   .hero-orb__rings {

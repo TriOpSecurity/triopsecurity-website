@@ -15,7 +15,7 @@ interface PageHeaderProps {
 }
 
 /**
- * Inner-page header in the home hero's language: the faint measuring grid,
+ * Inner-page header in the home hero's language: the site-wide dot grid,
  * a green glow on the right, and a large left-aligned title that rises into
  * place once the logo intro (if any) hands off.
  */
