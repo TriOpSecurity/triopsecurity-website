@@ -27,11 +27,11 @@ export function PageHeader({ title, description, children, plain = false }: Page
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
-        tl.from('.ph-line', { yPercent: 105, duration: 1, stagger: 0.08 }).from(
-          '.ph-fade',
-          { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 },
-          '-=0.7',
-        )
+        tl.from('.ph-line', { yPercent: 105, duration: 1, stagger: 0.08 })
+        // Headers without a description or extra content have nothing to fade in.
+        if (scope.current?.querySelector('.ph-fade')) {
+          tl.from('.ph-fade', { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 }, '-=0.7')
+        }
         const stop = onIntroDone(() => tl.play())
         return () => {
           stop()

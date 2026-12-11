@@ -1,31 +1,16 @@
 import { products } from '@/data/products'
+import hellhoundLogo from '@/assets/partners/hellhound-logo.webp'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Reveal } from '@/components/ui/Reveal'
 import { ProductFlipCard } from '@/components/products/ProductFlipCard'
-import { SectionHeading } from '@/components/ui/SectionHeading'
+import { Button } from '@/components/ui/Button'
+import { ExternalLink, Users } from 'lucide-react'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { productFaq } from '@/data/faq'
 
-/** Rules every tool is built to. Each one is backed by a capability listed on the cards. */
-const buildRules = [
-  {
-    title: 'Authorized targets only',
-    text: 'Scope gates are part of the tools, not an afterthought. Bounty Hunter blocks any request that falls outside the agreed scope.',
-  },
-  {
-    title: 'Evidence before findings',
-    text: 'A finding is only recorded when the evidence supports it, and a person reviews it before it reaches a report.',
-  },
-  {
-    title: 'Safety controls built in',
-    text: 'Reaper is designed with multi-factor sign-in, role-based access, a full audit trail and an emergency kill switch.',
-  },
-  {
-    title: 'Labelled honestly',
-    text: 'Each tool shows its real status. Nothing is called available until it is, and pricing comes at launch.',
-  },
-]
+/** Strategic partner whose open project arsenal we point visitors to. */
+const PARTNER_PROJECTS_URL = 'https://hellhound.triopsecurity.com/projects.html'
 
 export function ProductsSolutions() {
   useDocumentMeta({
@@ -36,10 +21,7 @@ export function ProductsSolutions() {
 
   return (
     <>
-      <PageHeader
-        title="The tools we're building"
-        description="We build our own offensive-security tools and use them alongside manual testing. Each one is labelled with its real status. Right now, Bounty Hunter is in testing and the other two are in development."
-      />
+      <PageHeader title="The tools we're building" />
 
       {/* Products as flip cards: front says what it is, back says what it solves. */}
       <section className="container-page pb-24 pt-8 lg:pb-32 lg:pt-12" aria-label="Products">
@@ -52,21 +34,46 @@ export function ProductsSolutions() {
         </div>
       </section>
 
-      <section className="border-t border-line" aria-labelledby="build-rules-title">
+      {/* Community: more projects from our strategic partner, Project Hellhound. */}
+      <section className="border-t border-line" aria-labelledby="community-title">
         <div className="container-page py-20 lg:py-28">
-          <SectionHeading
-            title={<span id="build-rules-title">How we build our tools</span>}
-            description="Offensive tools need guardrails. These are the rules each of ours is built to."
-          />
-          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-            {buildRules.map((r, i) => (
-              <Reveal as="li" key={r.title} delay={i * 0.06} className="border-t-2 border-line pt-6 first:border-accent">
-                <p className="font-mono text-sm text-accent-soft">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="mt-3 text-lg font-semibold text-slate-50">{r.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{r.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <Reveal className="surface grid items-center gap-10 rounded-2xl p-8 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:p-14">
+            <div>
+              <p className="eyebrow">
+                <Users className="h-4 w-4" aria-hidden="true" />
+                Community
+              </p>
+              <h2 id="community-title" className="mt-4 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+                Looking for more projects?
+              </h2>
+              <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-slate-400">
+                Visit our strategic partner, Project Hellhound: an offensive-security research
+                organisation and community of researchers. Its open arsenal covers crawlers,
+                fuzzers, OSINT engines and practice labs.
+              </p>
+              <div className="mt-8">
+                <Button href={PARTNER_PROJECTS_URL} size="lg">
+                  Explore Project Hellhound <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+            <a
+              href={PARTNER_PROJECTS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="order-first mx-auto block w-40 transition-transform duration-300 hover:scale-[1.03] sm:w-52 lg:order-none lg:w-[min(100%,300px)]"
+              aria-label="Project Hellhound projects (opens in a new tab)"
+            >
+              <img
+                src={hellhoundLogo}
+                alt="Project Hellhound logo"
+                className="h-auto w-full select-none [filter:drop-shadow(0_14px_30px_rgba(0,0,0,0.55))]"
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </Reveal>
         </div>
       </section>
 

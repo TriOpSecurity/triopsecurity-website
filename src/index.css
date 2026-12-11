@@ -66,7 +66,7 @@
   /* Home hero: green glow behind the emblem (the site-wide DotGrid supplies the grid). */
   .hero-grid {
     background:
-      radial-gradient(55% 65% at 76% 50%, rgba(99, 208, 25, 0.16), transparent 62%);
+      radial-gradient(45% 60% at 74% 50%, rgba(255, 255, 255, 0.05), transparent 62%);
     mask-image: radial-gradient(120% 100% at 60% 40%, #000 55%, transparent 100%);
   }
 

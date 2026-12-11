@@ -4,7 +4,7 @@ import { Footer } from './Footer'
 import { LogoIntro } from './LogoIntro'
 
 // Visual effects load as separate chunks after the page renders, keeping the main bundle small.
-const DotGrid = lazy(() => import('@/components/ui/reactbits/DotGrid'))
+const LiquidChrome = lazy(() => import('@/components/ui/reactbits/LiquidChrome'))
 const GlowCursor = lazy(() => import('@/components/ui/reactbits/GlowCursor'))
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)'
@@ -27,28 +27,20 @@ export function PageLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Site-wide interactive dot field, fixed behind every page. */}
-      <div className="pointer-events-none fixed inset-0 -z-20" aria-hidden="true">
+      {/* Bottom layer on every page: green liquid chrome filling the screen, dimmed so
+          text on top stays readable. */}
+      <div className="pointer-events-none fixed inset-0 -z-30" aria-hidden="true">
         <Suspense fallback={null}>
-          <DotGrid
-            baseColor="#26372b"
-            activeColor="#63d019"
-            dotSize={3}
-            gap={22}
-            proximity={130}
-            strength={0.8}
-            bounce={0.5}
-            tension={0.4}
-            returnDuration={0.8}
-            shockRadius={280}
-            shockStrength={3}
-            swell={0.6}
-            stretch={0.4}
-            glow={0.4}
-            fade={0.15}
-            intro={false}
+          <LiquidChrome
+            color="#08a70c"
+            speed={0.2}
+            amplitude={0.3}
+            detail={4}
+            thickness={1}
+            interactive
           />
         </Suspense>
+        <div className="absolute inset-0 bg-[#05070a]/[0.68]" />
       </div>
       {/* Green light trail that follows the mouse. Above the page and navbar, below the
           logo intro; never intercepts clicks. Mouse devices only, so touch scrolling

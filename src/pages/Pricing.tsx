@@ -225,12 +225,6 @@ export function Pricing() {
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-12 max-w-[72ch] text-sm leading-relaxed text-slate-500">
-          Prices are in Indian rupees and exclude GST. "From" prices are starting points: the
-          final quote depends on scope and is confirmed in writing before any work starts.
-          No payment, subscription or billing goes through this website.
-        </p>
       </section>
 
       <section
