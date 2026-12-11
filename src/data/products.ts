@@ -19,6 +19,8 @@ export interface Product {
   tagline: string
   shortDescription: string
   overview: string
+  /** The problem the tool exists to solve (shown on the back of its card). */
+  problem: string
   status: ProductStatus
   /** Version label, e.g. "Version 1". Optional. */
   version?: string
@@ -70,6 +72,8 @@ export const products: Product[] = [
       'An autonomous AI agent for authorized bug-bounty and penetration testing work: it runs recon, tests the target, verifies each finding, and drafts the report.',
     overview:
       'Bounty Hunter is an AI agent for bug-bounty hunters and penetration testers. Given an authorized target and a goal in plain English, it runs reconnaissance, tests for vulnerabilities, confirms each finding with a live check before recording it, and writes a report. A scope gate checks every request, so out-of-scope targets are always blocked.',
+    problem:
+      'Recon and first-pass testing take up most of a hunt, and automated scanners produce long lists of findings nobody has confirmed. Unverified reports waste the hunter\'s time and the triager\'s.',
     status: 'in-development',
     capabilities: [
       'Automated recon on authorized targets',
@@ -101,6 +105,8 @@ export const products: Product[] = [
       'A platform for running authorized VAPT engagements end to end: scope, testing workflows, findings, and reporting in one place.',
     overview:
       'The TriOp VAPT Platform brings an assessment together in one place, from agreed scope through testing workflows to findings and reports. It is built security-first, with multi-factor sign-in, role-based access, a full audit trail, and an emergency kill switch for running activity.',
+    problem:
+      'VAPT engagements are often run across spreadsheets, chat threads and document templates, so scope, evidence and findings drift apart and the final report takes days to pull together.',
     status: 'in-development',
     capabilities: [
       'Engagement and scope management',
@@ -126,6 +132,8 @@ export const products: Product[] = [
       'Finds your internet-facing assets and shows what is exposed, so you can see your organization the way an attacker would.',
     overview:
       'TriOp ASM focuses on external attack surface visibility: discovering internet-facing assets, identifying exposed services and technologies, and helping teams decide what to review first.',
+    problem:
+      'Most organizations have no complete, current list of what they expose to the internet. Forgotten subdomains, old test servers and unknown services are often where an attack starts.',
     status: 'in-development',
     capabilities: [
       'External asset discovery and inventory',
