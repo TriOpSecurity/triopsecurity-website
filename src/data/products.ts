@@ -84,7 +84,7 @@ export const products: Product[] = [
     logo: bountyHunterLogo,
     // Bronze fabric with gold highlights, like the BH lettering and its ember glow.
     silk: { color: '#b0601c', sheen: '#f2c46b' },
-    highlight: { title: ['#ffe29a', '#f0a030'], tagline: '#ffb366' },
+    highlight: { title: ['#ffe08a', '#e8901f'], tagline: '#f5bb6a' },
     tagline: 'An AI agent that hunts, verifies, and reports security bugs.',
     shortDescription:
       'An autonomous AI agent for authorized bug-bounty and penetration testing work: it runs recon, tests the target, verifies each finding, and drafts the report.',
@@ -150,7 +150,7 @@ export const products: Product[] = [
     logo: ghostLogo,
     // Deep green fabric with the logo's toxic-lime highlights.
     silk: { color: '#4f8f16', sheen: '#c8ff3d' },
-    highlight: { title: ['#ecffa8', '#8fd630'], tagline: '#c8ff3d' },
+    highlight: { title: ['#c8ff3d', '#5cc21c'], tagline: '#c8ff3d' },
     tagline: 'Attack surface discovery and exposure monitoring.',
     shortDescription:
       'Finds your internet-facing assets and shows what is exposed, so you can see your organization the way an attacker would.',

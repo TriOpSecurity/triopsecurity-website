@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Check, Mail, RotateCw } from 'lucide-react'
+import { Check, Mail } from 'lucide-react'
 import type { Product } from '@/data/products'
 import { mailto } from '@/data/company'
 import { getIcon } from '@/lib/icons'
@@ -44,6 +44,12 @@ export function ProductFlipCard({ product: p }: { product: Product }) {
   const Icon = getIcon(p.icon)
   // Logo-matched accent (e.g. silver for Reaper); otherwise the brand green classes apply.
   const tint = p.accentText ? { color: p.accentText } : undefined
+  // Back-face accent: the same logo colour as the front tagline.
+  const backTint = p.highlight ? { color: p.highlight.tagline } : tint
+  // Title gradient, reused for the name on the back.
+  const titleGradient = p.highlight
+    ? { backgroundImage: `linear-gradient(100deg, ${p.highlight.title[0]}, ${p.highlight.title[1]})` }
+    : undefined
   const requestMail = p.allowRequestInfo ? mailto('products', `Product information — ${p.name}`) : null
 
   const front = (
@@ -51,8 +57,8 @@ export function ProductFlipCard({ product: p }: { product: Product }) {
     <div className="relative flex h-full flex-col p-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] sm:p-7 [&>*]:relative [&>*]:z-10">
       <SilkLayer product={p} wash="bg-gradient-to-b from-zinc-950/15 via-zinc-950/65 to-zinc-950/85" />
       {p.logo ? (
-        // Logo on top, text below.
-        <div>
+        // Logo on top, text below. Every logo gets the same box, so titles line up across cards.
+        <div className="flex h-44 items-center justify-center sm:h-52">
           <img
             src={p.logo}
             alt={`${p.name} logo`}
@@ -72,73 +78,69 @@ export function ProductFlipCard({ product: p }: { product: Product }) {
           // Gradient text: text-shadow would show through the clipped glyphs, so swap it for a drop-shadow filter.
           p.highlight ? 'bg-clip-text text-transparent drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] [text-shadow:none]' : ''
         }`}
-        style={p.highlight ? { backgroundImage: `linear-gradient(100deg, ${p.highlight.title[0]}, ${p.highlight.title[1]})` } : undefined}
+        style={titleGradient}
       >
         {p.name}
       </h2>
       {p.isPlaceholderName && (
         <p className="mt-1 text-xs italic text-zinc-300">Working name, to be confirmed.</p>
       )}
-      <p className="mt-3 text-base font-medium leading-snug text-accent-soft sm:text-lg" style={p.highlight ? { color: p.highlight.tagline } : tint}>{p.tagline}</p>
+      {/* Two-line slot so the descriptions start at the same height on every card. */}
+      <p className="mt-3 min-h-[2.75em] text-base font-medium leading-snug text-accent-soft sm:text-lg" style={p.highlight ? { color: p.highlight.tagline } : tint}>{p.tagline}</p>
       <p className="mt-3 text-sm leading-relaxed text-zinc-200 sm:text-[15px]">{p.shortDescription}</p>
-
-      <p className="mt-auto flex items-center gap-2 border-t border-white/15 pt-4 text-sm text-zinc-300">
-        <RotateCw className="h-4 w-4" aria-hidden="true" />
-        Click or drag to see what it solves
-      </p>
     </div>
   )
 
   const back = (
     // Same layering as the front: content above a darker silk layer.
     <div className="relative flex h-full flex-col p-5 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] sm:p-6 [&>*]:relative [&>*]:z-10">
-      <SilkLayer product={p} wash="bg-zinc-950/75" />
+      <SilkLayer product={p} wash="bg-gradient-to-b from-zinc-950/70 via-zinc-950/75 to-zinc-950/80" />
       <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-          <Icon className="h-4 w-4 text-accent-soft" style={tint} aria-hidden="true" />
-          {p.name}
+        <p className="flex items-center gap-2 text-base font-bold tracking-[-0.01em] text-zinc-50">
+          <Icon className="h-4 w-4 text-accent-soft" style={backTint} aria-hidden="true" />
+          <span
+            className={p.highlight ? 'bg-clip-text text-transparent drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] [text-shadow:none]' : undefined}
+            style={titleGradient}
+          >
+            {p.name}
+          </span>
         </p>
         <StatusBadge status={p.status} />
       </div>
 
-      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={backTint}>
         The problem
       </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">{p.problem}</p>
 
-      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={backTint}>
         What it does
       </h3>
       <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-zinc-200 sm:text-sm">
         {p.capabilities.map((c) => (
           <li key={c} className="flex gap-2">
-            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" style={tint} aria-hidden="true" />
+            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" style={backTint} aria-hidden="true" />
             {c}
           </li>
         ))}
       </ul>
 
-      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={backTint}>
         Built for
       </h3>
       <p className="mt-1.5 text-[13px] leading-snug text-zinc-200 sm:text-sm">{p.intendedUsers.join(' · ')}</p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/15 pt-3 text-sm">
-        {requestMail ? (
+      {requestMail && (
+        <div className="mt-auto border-t border-white/15 pt-3 text-sm">
           <a
             href={requestMail}
             className="inline-flex items-center gap-1.5 font-medium text-accent-soft hover:text-accent"
-            style={tint}
+            style={backTint}
           >
             <Mail className="h-4 w-4" aria-hidden="true" /> Request info
           </a>
-        ) : (
-          <span />
-        )}
-        <span className="flex items-center gap-1.5 text-zinc-300">
-          <RotateCw className="h-3.5 w-3.5" aria-hidden="true" /> Flip back
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   )
 
