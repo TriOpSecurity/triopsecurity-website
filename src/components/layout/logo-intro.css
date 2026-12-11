@@ -1,9 +1,9 @@
 /* Animated logo intro. Timeline (ms):
    0–800 spark · 300–1300 outline draws · 1200–1650 chrome emblem resolves ·
    1550–2250 light sweep · 1600–2250 wordmark revealed left to right ·
-   2150 tagline · 2550 hand-off: the wordmark flies onto the navbar logo and,
+   2550 hand-off: the wordmark flies onto the navbar logo and,
    on the home page, the emblem flies onto the big hero logo, growing as it
-   goes (both driven from LogoIntro.tsx) while the tagline and backdrop clear. */
+   goes (both driven from LogoIntro.tsx) while the backdrop clears. */
 .logo-intro {
   position: fixed;
   inset: 0;
@@ -110,23 +110,11 @@
   animation: logo-intro-wipe 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s forwards;
 }
 
-.logo-intro__tag {
-  font-family: Inter, system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  color: #aab3bb;
-  opacity: 0;
-  animation: logo-intro-tag 0.4s ease 2.15s forwards;
-  transition: opacity 0.25s ease;
-}
-
 /* Hand-off: everything but the flying wordmark clears. */
 .logo-intro.is-leaving { cursor: default; }
 .logo-intro.is-leaving .logo-intro__backdrop { opacity: 0; }
 .logo-intro.is-leaving .logo-intro__mark { opacity: 0 !important; transform: translateY(-16px) scale(0.92); }
 .logo-intro.is-leaving .logo-intro__mark * { animation: none; opacity: 0; }
-.logo-intro.is-leaving .logo-intro__tag { animation: none; opacity: 0; }
 
 /* Home page: the chrome emblem stays and flies onto the hero logo; its outline,
    spark and sheen clear. No green glow on the way, to match the hero logo. */
@@ -156,7 +144,6 @@ html[data-intro='playing'] [data-hero-logo] { opacity: 0; }
   100% { opacity: 1; background-position: -30% 0; }
 }
 @keyframes logo-intro-wipe { to { clip-path: inset(0 0 0 0); filter: blur(0); } }
-@keyframes logo-intro-tag { to { opacity: 0.85; } }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-intro { display: none; }

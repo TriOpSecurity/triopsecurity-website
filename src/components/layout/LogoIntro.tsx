@@ -124,7 +124,6 @@ export function LogoIntro() {
           draggable={false}
           className="logo-intro__word"
         />
-        <p className="logo-intro__tag">Authorized offensive security</p>
       </div>
     </div>
   )
