@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { ArrowRight, Mail } from 'lucide-react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -6,7 +6,9 @@ import { mailto } from '@/data/company'
 import { Button } from '@/components/ui/Button'
 import { onIntroDone } from '@/lib/intro'
 import emblem from '@/assets/logo-emblem.png'
-import ElectricLogo from '@/components/ui/reactbits/ElectricLogo'
+
+// WebGL effect (pulls in ogl) loads as its own chunk after the hero renders.
+const ElectricLogo = lazy(() => import('@/components/ui/reactbits/ElectricLogo'))
 
 const scopeHref = mailto('general', 'Security testing enquiry')
 
@@ -94,24 +96,26 @@ export function Hero() {
           <div className="hero-orb__rings absolute inset-0 rounded-full" aria-hidden="true" />
           {/* Electric outline traced from the emblem's own shape, drawn behind it so the glow
               frames the emblem without washing it out. */}
-          <ElectricLogo
-            src={emblem}
-            className="!absolute inset-0"
-            color="#eaffd6"
-            glowColor="#63d019"
-            scale={0.616}
-            intensity={1.1}
-            glow={1.1}
-            thickness={1.4}
-            strands={3}
-            bend={0.6}
-            crackle={1.2}
-            arcs={0.8}
-            flicker={0.5}
-            speed={1.8}
-            cursorIntensity={0.75}
-            cursorRadius={110}
-          />
+          <Suspense fallback={null}>
+            <ElectricLogo
+              src={emblem}
+              className="!absolute inset-0"
+              color="#eaffd6"
+              glowColor="#63d019"
+              scale={0.616}
+              intensity={1.1}
+              glow={1.1}
+              thickness={1.4}
+              strands={3}
+              bend={0.6}
+              crackle={1.2}
+              arcs={0.8}
+              flicker={0.5}
+              speed={1.8}
+              cursorIntensity={0.75}
+              cursorRadius={110}
+            />
+          </Suspense>
           <img
             src={emblem}
             alt=""

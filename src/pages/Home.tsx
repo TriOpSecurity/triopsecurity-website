@@ -4,7 +4,6 @@ import { CompanyIntro } from '@/components/home/CompanyIntro'
 import { DevelopmentPipeline } from '@/components/home/DevelopmentPipeline'
 import { WhyUs } from '@/components/home/WhyUs'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
-import { CallToAction } from '@/components/home/CallToAction'
 import { SampleFinding } from '@/components/home/SampleFinding'
 
 export function Home() {
@@ -22,7 +21,6 @@ export function Home() {
       <SampleFinding />
       <DevelopmentPipeline />
       <WhyUs />
-      <CallToAction />
     </>
   )
 }

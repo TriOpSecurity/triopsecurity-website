@@ -1,14 +1,13 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { services } from '@/data/services'
+import { getIcon } from '@/lib/icons'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { MasonryWall, WallCard } from '@/components/ui/MasonryWall'
 
-/**
- * Services as full-width ruled rows: what it is, what we look at, and a link.
- * Rows run gutter to gutter so the page keeps its width past the hero.
- */
+/** Services as a masonry wall: what each test covers, with a link to its details. */
 export function ServicesPreview() {
   return (
     <section className="container-page py-20 lg:py-28" aria-labelledby="services-title">
@@ -22,34 +21,32 @@ export function ServicesPreview() {
         </Button>
       </div>
 
-      <Reveal as="div" className="mt-12 border-t border-slate-700/70">
-        <ul>
-          {services.map((s) => (
-            <li key={s.id}>
-              <Link
-                to={`/services#${s.id}`}
-                className="group grid gap-x-[3vw] gap-y-3 border-b border-line py-7 transition-colors hover:bg-white/[0.02] md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] md:items-baseline lg:py-8"
+      <Reveal as="div" className="mt-12">
+        <MasonryWall collapsedHeight={520}>
+          {services.map((s) => {
+            const Icon = getIcon(s.icon)
+            return (
+              <WallCard
+                key={s.id}
+                tags={s.scopeExamples}
+                icon={<Icon className="h-5 w-5" aria-hidden="true" />}
+                title={s.title}
+                subtitle={s.summary}
+                aside={
+                  <Link
+                    to={`/services#${s.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-slate-400 transition-colors hover:text-accent-soft"
+                    aria-label={`${s.title} details`}
+                  >
+                    Details <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                }
               >
-                <h3 className="text-xl font-semibold tracking-[-0.02em] text-slate-50 transition-colors group-hover:text-accent-soft lg:text-2xl">
-                  {s.title}
-                </h3>
-                <div className="max-w-[68ch]">
-                  <p className="text-base leading-relaxed text-slate-300">{s.summary}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                    {s.scopeExamples.slice(0, 2).join(' · ')}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors group-hover:text-accent-soft">
-                  Details
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                {s.description}
+              </WallCard>
+            )
+          })}
+        </MasonryWall>
       </Reveal>
     </section>
   )
