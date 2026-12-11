@@ -7,8 +7,10 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
-import { CallToAction } from '@/components/home/CallToAction'
 import { SwipeTabs } from '@/components/ui/SwipeTabs'
+import { EngagementProcess } from '@/components/sections/EngagementProcess'
+import { FaqSection } from '@/components/sections/FaqSection'
+import { generalFaq } from '@/data/faq'
 
 function areaFromHash(hash: string): ServiceArea {
   return areaForAnchor(hash.replace('#', '')) ?? serviceAreas[0]
@@ -67,11 +69,8 @@ export function Services() {
         />
       </div>
 
-      <CallToAction
-        title="Not sure which test you need?"
-        body="Tell us what you run and what worries you. We'll suggest a scope that fits, and you decide from there."
-        secondary={{ to: '/pricing', label: 'How pricing works' }}
-      />
+      <EngagementProcess />
+      <FaqSection items={generalFaq} description="What teams usually ask before booking a test." />
     </>
   )
 }

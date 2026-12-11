@@ -1,3 +1,7 @@
+import bountyHunterLogo from '@/assets/products/bounty-hunter-logo.webp'
+import ghostLogo from '@/assets/products/ghost-logo.webp'
+import reaperLogo from '@/assets/products/reaper-logo.webp'
+
 /**
  * Product & solution catalogue.
  *
@@ -16,6 +20,16 @@ export interface Product {
   isPlaceholderName?: boolean
   /** Short icon identifier mapped to a Lucide icon in the UI. */
   icon: string
+  /** Product logo image. When set, it leads the product card instead of the icon. */
+  logo?: string
+  /** Show the logo larger, for thin line-art logos that look small at the default size. */
+  logoLarge?: boolean
+  /** Card background silk colours, matched to the logo: fabric colour and highlight tint. */
+  silk?: { color: string; sheen: string }
+  /** Colour for the card's tagline, headings and ticks when the brand green would clash with the logo. */
+  accentText?: string
+  /** Card title gradient (from, to) and tagline colour, taken from the logo. */
+  highlight?: { title: [string, string]; tagline: string }
   tagline: string
   shortDescription: string
   overview: string
@@ -67,6 +81,10 @@ export const products: Product[] = [
     id: 'bounty-hunter',
     name: 'Bounty Hunter',
     icon: 'bug',
+    logo: bountyHunterLogo,
+    // Bronze fabric with gold highlights, like the BH lettering and its ember glow.
+    silk: { color: '#b0601c', sheen: '#f2c46b' },
+    highlight: { title: ['#ffe29a', '#f0a030'], tagline: '#ffb366' },
     tagline: 'An AI agent that hunts, verifies, and reports security bugs.',
     shortDescription:
       'An autonomous AI agent for authorized bug-bounty and penetration testing work: it runs recon, tests the target, verifies each finding, and drafts the report.',
@@ -74,7 +92,7 @@ export const products: Product[] = [
       'Bounty Hunter is an AI agent for bug-bounty hunters and penetration testers. Given an authorized target and a goal in plain English, it runs reconnaissance, tests for vulnerabilities, confirms each finding with a live check before recording it, and writes a report. A scope gate checks every request, so out-of-scope targets are always blocked.',
     problem:
       'Recon and first-pass testing take up most of a hunt, and automated scanners produce long lists of findings nobody has confirmed. Unverified reports waste the hunter\'s time and the triager\'s.',
-    status: 'in-development',
+    status: 'in-testing',
     capabilities: [
       'Automated recon on authorized targets',
       'Vulnerability testing with live verification of each finding',
@@ -87,7 +105,7 @@ export const products: Product[] = [
       'Penetration testers',
     ],
     limitations: [
-      'In active development and not yet publicly released.',
+      'In testing and not yet publicly released.',
       'Supports, but does not replace, manual testing and human review.',
     ],
     externalUrl: null,
@@ -96,15 +114,19 @@ export const products: Product[] = [
   },
   {
     id: 'vapt-tool',
-    // Working name — replace with the official name when confirmed.
-    name: 'TriOp VAPT Platform',
-    isPlaceholderName: true,
+    name: 'Reaper',
+    logo: reaperLogo,
+    logoLarge: true,
+    // Black-and-silver logo: steel-grey fabric with white highlights, silver text accents.
+    silk: { color: '#7d828c', sheen: '#ffffff' },
+    accentText: '#d4d4d8',
+    highlight: { title: ['#ffffff', '#a1a1aa'], tagline: '#d4d4d8' },
     icon: 'crosshair',
     tagline: 'One platform to run and manage VAPT engagements.',
     shortDescription:
       'A platform for running authorized VAPT engagements end to end: scope, testing workflows, findings, and reporting in one place.',
     overview:
-      'The TriOp VAPT Platform brings an assessment together in one place, from agreed scope through testing workflows to findings and reports. It is built security-first, with multi-factor sign-in, role-based access, a full audit trail, and an emergency kill switch for running activity.',
+      'Reaper brings an assessment together in one place, from agreed scope through testing workflows to findings and reports. It is built security-first, with multi-factor sign-in, role-based access, a full audit trail, and an emergency kill switch for running activity.',
     problem:
       'VAPT engagements are often run across spreadsheets, chat threads and document templates, so scope, evidence and findings drift apart and the final report takes days to pull together.',
     status: 'in-development',
@@ -123,15 +145,17 @@ export const products: Product[] = [
   },
   {
     id: 'asm',
-    // Working name — replace with the official name when confirmed.
-    name: 'TriOp ASM',
-    isPlaceholderName: true,
+    name: 'GHOST',
     icon: 'radar',
+    logo: ghostLogo,
+    // Deep green fabric with the logo's toxic-lime highlights.
+    silk: { color: '#4f8f16', sheen: '#c8ff3d' },
+    highlight: { title: ['#ecffa8', '#8fd630'], tagline: '#c8ff3d' },
     tagline: 'Attack surface discovery and exposure monitoring.',
     shortDescription:
       'Finds your internet-facing assets and shows what is exposed, so you can see your organization the way an attacker would.',
     overview:
-      'TriOp ASM focuses on external attack surface visibility: discovering internet-facing assets, identifying exposed services and technologies, and helping teams decide what to review first.',
+      'GHOST focuses on external attack surface visibility: discovering internet-facing assets, identifying exposed services and technologies, and helping teams decide what to review first.',
     problem:
       'Most organizations have no complete, current list of what they expose to the internet. Forgotten subdomains, old test servers and unknown services are often where an attack starts.',
     status: 'in-development',

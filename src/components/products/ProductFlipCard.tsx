@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Check, Mail, RotateCw } from 'lucide-react'
 import type { Product } from '@/data/products'
 import { mailto } from '@/data/company'
@@ -5,31 +6,83 @@ import { getIcon } from '@/lib/icons'
 import { StatusBadge } from '@/components/ui/Badge'
 import { FlipCard } from '@/components/ui/FlipCard'
 
+// WebGL silk background, loaded as its own chunk after the cards render.
+const Silk = lazy(() => import('@/components/ui/reactbits/Silk'))
+
 /**
  * A product as a flip card. Front: what the tool is. Back: the problem it
  * solves, what it does and who it's for.
  */
+/**
+ * Silk in the product's logo colours, filling the whole face behind its content,
+ * with a dark wash on top so the text stays readable.
+ */
+function SilkLayer({ product: p, wash }: { product: Product; wash: string }) {
+  if (!p.silk) return null
+  return (
+    <div className="pointer-events-none !absolute inset-0 !z-0" aria-hidden="true">
+      <Suspense fallback={null}>
+        <Silk
+          color={p.silk.color}
+          sheenColor={p.silk.sheen}
+          speed={3}
+          scale={1.1}
+          rotation={-0.5}
+          sheen={0.55}
+          depth={0.65}
+          glow={0.3}
+          noiseIntensity={1.2}
+          clickRipple={false}
+        />
+      </Suspense>
+      <div className={`absolute inset-0 ${wash}`} />
+    </div>
+  )
+}
+
 export function ProductFlipCard({ product: p }: { product: Product }) {
   const Icon = getIcon(p.icon)
+  // Logo-matched accent (e.g. silver for Reaper); otherwise the brand green classes apply.
+  const tint = p.accentText ? { color: p.accentText } : undefined
   const requestMail = p.allowRequestInfo ? mailto('products', `Product information — ${p.name}`) : null
 
   const front = (
-    <div className="flex h-full flex-col p-7">
-      <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-ink-700/70 text-accent-soft">
+    // Every child sits above the thread layer (z-10); the layer itself is forced to z-0.
+    <div className="relative flex h-full flex-col p-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] sm:p-7 [&>*]:relative [&>*]:z-10">
+      <SilkLayer product={p} wash="bg-gradient-to-b from-zinc-950/15 via-zinc-950/65 to-zinc-950/85" />
+      {p.logo ? (
+        // Logo on top, text below.
+        <div>
+          <img
+            src={p.logo}
+            alt={`${p.name} logo`}
+            className={`pointer-events-none mx-auto w-auto select-none object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] ${p.logoLarge ? 'h-44 sm:h-52' : 'h-32 sm:h-40'}`}
+            draggable={false}
+            decoding="async"
+          />
+        </div>
+      ) : (
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-800/80 text-accent-soft">
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
-        <StatusBadge status={p.status} />
-      </div>
-
-      <h2 className="mt-8 text-3xl font-bold tracking-[-0.03em] text-slate-50">{p.name}</h2>
-      {p.isPlaceholderName && (
-        <p className="mt-1 text-xs italic text-slate-500">Working name, to be confirmed.</p>
       )}
-      <p className="mt-4 text-lg font-medium leading-snug text-accent-soft">{p.tagline}</p>
-      <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{p.shortDescription}</p>
 
-      <p className="mt-auto flex items-center gap-2 border-t border-line pt-4 text-sm text-slate-500">
+      <h2
+        className={`${p.logo ? 'mt-4' : 'mt-6'} text-2xl font-bold tracking-[-0.03em] text-zinc-50 sm:text-3xl ${
+          // Gradient text: text-shadow would show through the clipped glyphs, so swap it for a drop-shadow filter.
+          p.highlight ? 'bg-clip-text text-transparent drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] [text-shadow:none]' : ''
+        }`}
+        style={p.highlight ? { backgroundImage: `linear-gradient(100deg, ${p.highlight.title[0]}, ${p.highlight.title[1]})` } : undefined}
+      >
+        {p.name}
+      </h2>
+      {p.isPlaceholderName && (
+        <p className="mt-1 text-xs italic text-zinc-300">Working name, to be confirmed.</p>
+      )}
+      <p className="mt-3 text-base font-medium leading-snug text-accent-soft sm:text-lg" style={p.highlight ? { color: p.highlight.tagline } : tint}>{p.tagline}</p>
+      <p className="mt-3 text-sm leading-relaxed text-zinc-200 sm:text-[15px]">{p.shortDescription}</p>
+
+      <p className="mt-auto flex items-center gap-2 border-t border-white/15 pt-4 text-sm text-zinc-300">
         <RotateCw className="h-4 w-4" aria-hidden="true" />
         Click or drag to see what it solves
       </p>
@@ -37,46 +90,52 @@ export function ProductFlipCard({ product: p }: { product: Product }) {
   )
 
   const back = (
-    <div className="flex h-full flex-col p-6 sm:p-7">
+    // Same layering as the front: content above a darker silk layer.
+    <div className="relative flex h-full flex-col p-5 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] sm:p-6 [&>*]:relative [&>*]:z-10">
+      <SilkLayer product={p} wash="bg-zinc-950/75" />
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-100">{p.name}</p>
-        <Icon className="h-4 w-4 text-accent-soft" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
+          <Icon className="h-4 w-4 text-accent-soft" style={tint} aria-hidden="true" />
+          {p.name}
+        </p>
+        <StatusBadge status={p.status} />
       </div>
 
-      <h3 className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
         The problem
       </h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-slate-200">{p.problem}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">{p.problem}</p>
 
-      <h3 className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
         What it does
       </h3>
-      <ul className="mt-2 space-y-1.5 text-sm leading-snug text-slate-400">
+      <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-zinc-200 sm:text-sm">
         {p.capabilities.map((c) => (
           <li key={c} className="flex gap-2">
-            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" style={tint} aria-hidden="true" />
             {c}
           </li>
         ))}
       </ul>
 
-      <h3 className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+      <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft" style={tint}>
         Built for
       </h3>
-      <p className="mt-2 text-sm leading-snug text-slate-400">{p.intendedUsers.join(' · ')}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-zinc-200 sm:text-sm">{p.intendedUsers.join(' · ')}</p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/15 pt-3 text-sm">
         {requestMail ? (
           <a
             href={requestMail}
             className="inline-flex items-center gap-1.5 font-medium text-accent-soft hover:text-accent"
+            style={tint}
           >
             <Mail className="h-4 w-4" aria-hidden="true" /> Request info
           </a>
         ) : (
           <span />
         )}
-        <span className="flex items-center gap-1.5 text-slate-500">
+        <span className="flex items-center gap-1.5 text-zinc-300">
           <RotateCw className="h-3.5 w-3.5" aria-hidden="true" /> Flip back
         </span>
       </div>
@@ -88,7 +147,8 @@ export function ProductFlipCard({ product: p }: { product: Product }) {
       label={p.name}
       front={front}
       back={back}
-      className="h-[700px] w-full max-w-[400px] xl:h-[630px]"
+      // 7:10, the Flick Card's own ratio.
+      className="h-[640px] w-full max-w-[440px] sm:aspect-[7/10] sm:h-auto"
     />
   )
 }

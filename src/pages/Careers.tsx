@@ -7,7 +7,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { StatusBadge } from '@/components/ui/Badge'
 import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
-import { CallToAction } from '@/components/home/CallToAction'
 
 const facts = [
   { value: '3', unit: 'months', note: '12 weeks, start to finish' },
@@ -251,7 +250,7 @@ export function Careers() {
 
       {/* Apply */}
       <section className="border-t border-line">
-        <div className="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw] lg:py-24">
+        <div className="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[4vw] lg:py-28">
           <SectionHeading title="How to join" />
           <Reveal>
             <p className="max-w-[64ch] text-lg leading-relaxed text-slate-300">
@@ -282,14 +281,6 @@ export function Careers() {
           </Reveal>
         </div>
       </section>
-
-      <CallToAction
-        title="Questions about the program?"
-        body="Ask us about the schedule, the prerequisites or anything else. We'll answer honestly, including what isn't ready yet."
-        subject="VAPT Internship question"
-        actionLabel="Email us your question"
-        secondary={{ to: '/about', label: 'About TriOpSecurity' }}
-      />
     </>
   )
 }

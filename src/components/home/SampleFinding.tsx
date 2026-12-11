@@ -30,9 +30,6 @@ export function SampleFinding() {
             writes down the exact steps, and explains the fix in plain language, so your
             developers can verify it themselves.
           </p>
-          <p className="mt-6 text-sm text-slate-500">
-            The example on this page is made up to show the format. It is not from a client.
-          </p>
         </div>
 
         <Reveal
@@ -44,7 +41,7 @@ export function SampleFinding() {
               <span className="rounded-md bg-red-500/15 px-2.5 py-1 text-xs font-semibold text-red-300">
                 High
               </span>
-              <span className="font-mono text-xs tabular-nums text-slate-500">Finding F-03</span>
+              <span className="font-mono text-xs tabular-nums text-slate-500">Sample finding</span>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-soft">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />

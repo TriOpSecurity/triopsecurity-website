@@ -1,10 +1,11 @@
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { Hero } from '@/components/home/Hero'
-import { CompanyIntro } from '@/components/home/CompanyIntro'
-import { DevelopmentPipeline } from '@/components/home/DevelopmentPipeline'
+import { CompanyGlimpse } from '@/components/home/CompanyGlimpse'
 import { WhyUs } from '@/components/home/WhyUs'
-import { ServicesPreview } from '@/components/home/ServicesPreview'
 import { SampleFinding } from '@/components/home/SampleFinding'
+import { EngagementProcess } from '@/components/sections/EngagementProcess'
+import { FaqSection } from '@/components/sections/FaqSection'
+import { generalFaq } from '@/data/faq'
 
 export function Home() {
   useDocumentMeta({
@@ -16,11 +17,11 @@ export function Home() {
   return (
     <>
       <Hero />
-      <CompanyIntro />
-      <ServicesPreview />
+      <CompanyGlimpse />
       <SampleFinding />
-      <DevelopmentPipeline />
+      <EngagementProcess />
       <WhyUs />
+      <FaqSection items={generalFaq} description="What teams usually ask before their first test with us." />
     </>
   )
 }

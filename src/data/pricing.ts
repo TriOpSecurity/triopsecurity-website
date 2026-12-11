@@ -1,126 +1,149 @@
 /**
- * Pricing configuration.
+ * Pricing comparison.
  *
- * No prices are invented. Where a price has not been confirmed, use
- * `price: null` and it renders as "Contact for Pricing". Set an explicit
- * string (e.g. "From $X") only once the company confirms it.
+ * Service prices are starting points in INR, before GST, approved by the
+ * company on 2026-12-11. `price: null` renders as "Quoted on scope".
+ * Products have no prices until launch.
+ *
+ * Coverage rows only claim what the service descriptions in services.ts
+ * already say. Update both together.
  */
 
-export interface PricingTier {
+export interface PricingPlan {
   id: string
   name: string
+  /** One line under the name. */
   description: string
-  /** null => "Contact for Pricing". Never invent amounts. */
+  /** null => "Quoted on scope". Never invent amounts. */
   price: string | null
-  priceNote?: string
-  intendedFor: string
-  features: string[]
-  limitations?: string[]
+  priceNote: string
+  /** The highlighted column. */
   featured?: boolean
-  /** CTA email subject line. */
+  /** Small label above the featured column. */
+  badge?: string
+  /** Email subject for the plan's quote button. */
   ctaSubject: string
 }
 
-export interface PricingSection {
-  id: string
-  title: string
-  description: string
-  tiers: PricingTier[]
+/** true = included, false = not included, string = included with a note. */
+export type Cell = boolean | string
+
+export interface ComparisonRow {
+  label: string
+  /** One value per plan, in the same order as `plans`. */
+  values: Cell[]
 }
 
-export const pricingSections: PricingSection[] = [
+export interface ComparisonGroup {
+  title: string
+  rows: ComparisonRow[]
+}
+
+export const plans: PricingPlan[] = [
   {
-    id: 'assessment-packages',
-    title: 'Security Assessment Packages',
-    description:
-      'Scoped VAPT engagements. Final pricing depends on scope, complexity, and timelines.',
-    tiers: [
+    id: 'web',
+    name: 'Web Application VAPT',
+    description: 'One authorized web application, tested by hand.',
+    price: 'From ₹39,999',
+    priceNote: 'Final price depends on roles, pages and features in scope',
+    ctaSubject: 'Assessment enquiry — Web Application VAPT',
+  },
+  {
+    id: 'api',
+    name: 'API Security Testing',
+    description: 'Authorized REST or GraphQL APIs.',
+    price: 'From ₹49,999',
+    priceNote: 'Final price depends on endpoints and roles in scope',
+    ctaSubject: 'Assessment enquiry — API Security Testing',
+  },
+  {
+    id: 'network',
+    name: 'Network Assessment',
+    description: 'External or internal ranges you authorize.',
+    price: 'From ₹44,999',
+    priceNote: 'Final price depends on ranges and hosts in scope',
+    ctaSubject: 'Assessment enquiry — Network Assessment',
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise Program',
+    description: 'Web, API and network testing on an agreed cadence.',
+    price: null,
+    priceNote: 'Custom quote, scoped to your environment',
+    featured: true,
+    badge: 'Broadest coverage',
+    ctaSubject: 'Enterprise solutions enquiry',
+  },
+  {
+    id: 'custom',
+    name: 'Red Team & Consulting',
+    description: 'Adversary simulation, consulting and specialised work.',
+    price: 'From ₹19,999',
+    priceNote: 'Consulting from ₹19,999 per day. Red team from ₹3,49,999.',
+    ctaSubject: 'Custom engagement enquiry',
+  },
+]
+
+const ALL = [true, true, true, true, true]
+
+export const comparison: ComparisonGroup[] = [
+  {
+    title: 'What gets tested',
+    rows: [
+      { label: 'Web application testing', values: [true, false, false, true, 'If scoped'] },
+      { label: 'REST and GraphQL API testing', values: [false, true, false, true, 'If scoped'] },
       {
-        id: 'assessment-web',
-        name: 'Web Application VAPT',
-        description: 'Assessment and penetration testing for an authorized web application.',
-        price: null,
-        intendedFor: 'Teams with web applications to assess',
-        features: [
-          'Scoped web application testing',
-          'Technical report with remediation guidance',
-          'Fix-verification retest on request',
-        ],
-        ctaSubject: 'Assessment enquiry — Web Application VAPT',
+        label: 'Authentication and session handling',
+        values: [true, true, false, true, 'If scoped'],
       },
       {
-        id: 'assessment-api',
-        name: 'API Security Testing',
-        description: 'Focused testing of authorized REST or GraphQL APIs.',
-        price: null,
-        intendedFor: 'Teams exposing APIs',
-        features: [
-          'Authentication & authorization testing',
-          'Input-handling analysis',
-          'Evidence-based findings',
-        ],
-        ctaSubject: 'Assessment enquiry — API Security Testing',
+        label: 'Access control and authorization',
+        values: [true, 'Object and function level', false, true, 'If scoped'],
+      },
+      { label: 'Injection and input handling', values: [true, true, false, true, 'If scoped'] },
+      { label: 'Business-logic flaws', values: [true, false, false, true, 'If scoped'] },
+      {
+        label: 'Exposed services and configurations',
+        values: [false, false, true, true, 'If scoped'],
       },
       {
-        id: 'assessment-network',
-        name: 'Network Assessment',
-        description: 'Assessment of authorized network infrastructure and exposed services.',
-        price: null,
-        intendedFor: 'Teams with network infrastructure to review',
-        features: [
-          'Exposed-service review',
-          'Configuration-weakness analysis',
-          'Prioritised hardening recommendations',
-        ],
-        ctaSubject: 'Assessment enquiry — Network Assessment',
+        label: 'External or internal network ranges',
+        values: [false, false, 'As authorized', 'As authorized', 'If scoped'],
+      },
+      { label: 'Objective-based adversary simulation', values: [false, false, false, false, true] },
+      { label: 'Detection and response evaluation', values: [false, false, false, false, true] },
+    ],
+  },
+  {
+    title: 'How it runs',
+    rows: [
+      { label: 'Written authorization and agreed scope', values: ALL },
+      { label: 'Manual testing, supported by tooling', values: ALL },
+      {
+        label: 'Engagement model',
+        values: ['One-off', 'One-off', 'One-off', 'Recurring cadence', 'Per engagement'],
+      },
+      { label: 'Dedicated engagement coordination', values: [false, false, false, true, false] },
+      {
+        label: 'Access to our tools across teams',
+        values: [false, false, false, 'When released', false],
       },
     ],
   },
   {
-    id: 'enterprise-solutions',
-    title: 'Enterprise Solutions',
-    description:
-      'Programs combining tools and services for larger or ongoing security needs.',
-    tiers: [
+    title: 'What you receive',
+    rows: [
       {
-        id: 'enterprise-program',
-        name: 'Enterprise Program',
-        description:
-          'A combined program of tooling and recurring assessments tailored to your environment.',
-        price: null,
-        priceNote: 'Scoped to your requirements',
-        intendedFor: 'Organizations with ongoing security programs',
-        features: [
-          'Tooling access across teams',
-          'Recurring assessments on an agreed cadence',
-          'Dedicated engagement coordination',
-        ],
-        featured: true,
-        ctaSubject: 'Enterprise solutions enquiry',
+        label: 'Findings with evidence and reproduction steps',
+        values: [true, true, true, true, 'Narrative of activity'],
       },
-    ],
-  },
-  {
-    id: 'custom-engagements',
-    title: 'Custom Engagements',
-    description:
-      'Bespoke red-team exercises, consulting, and specialised assessments.',
-    tiers: [
+      { label: 'Risk ratings and remediation guidance', values: ALL },
       {
-        id: 'custom-engagement',
-        name: 'Custom Engagement',
-        description:
-          'Red-team assessments, consulting, and specialised work scoped to your objectives.',
-        price: null,
-        priceNote: 'Based on objectives and scope',
-        intendedFor: 'Teams with specific or advanced requirements',
-        features: [
-          'Objective-based red-team scenarios',
-          'Security consulting and planning',
-          'Scope defined collaboratively',
-        ],
-        ctaSubject: 'Custom engagement enquiry',
+        label: 'Inventory of exposed services',
+        values: [false, false, true, true, false],
       },
+      { label: 'Fix-verification retest', values: ['On request', 'On request', false, 'On request', false] },
+      { label: 'Security improvement roadmap', values: [false, false, false, false, true] },
     ],
   },
 ]

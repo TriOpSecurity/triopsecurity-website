@@ -24,7 +24,7 @@ import { StatRing } from '@/components/about/StatRing'
 import emblem from '@/assets/logo-emblem.png'
 
 const stats = [
-  { value: 3, label: 'In-house tools', text: 'Bounty Hunter, the TriOp VAPT Platform and TriOp ASM.' },
+  { value: 3, label: 'In-house tools', text: 'Bounty Hunter, Reaper and GHOST.' },
   { value: 3, label: 'Testing tracks', text: 'Networks, web applications and APIs.' },
   { value: 3, label: 'Month internship', text: 'A hands-on VAPT program for new testers.' },
   { value: 1, label: 'Strategic partner', text: 'Project Hellhound, our open-source offensive research partner.' },
@@ -127,7 +127,7 @@ export function AboutUs() {
 
       {/* Stats band */}
       <section aria-label="TriOpSecurity in numbers" className="border-y border-line bg-ink-900/50">
-        <div className="container-page py-20 lg:py-24">
+        <div className="container-page py-20 lg:py-28">
           <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s) => (
               <li key={s.label} className="flex flex-col items-center text-center">

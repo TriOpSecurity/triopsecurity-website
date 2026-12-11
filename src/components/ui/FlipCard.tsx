@@ -363,7 +363,7 @@ export function FlipCard({
 
   const face = cn(
     'absolute inset-0 overflow-hidden rounded-2xl [backface-visibility:hidden]',
-    'border border-line bg-ink-800 text-slate-300',
+    'border border-zinc-800 bg-zinc-900 text-zinc-50',
     faceClassName,
   )
 
@@ -412,7 +412,7 @@ export function FlipCard({
             <div
               key={z}
               aria-hidden="true"
-              className="absolute inset-0 rounded-2xl bg-ink-600"
+              className="absolute inset-0 rounded-2xl bg-zinc-700"
               style={{ transform: `translateZ(${z.toFixed(3)}px)` }}
             />
           ))}

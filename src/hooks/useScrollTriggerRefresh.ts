@@ -28,6 +28,18 @@ export function useScrollTriggerRefresh(): void {
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh()).catch(() => {})
     }
-    return () => window.removeEventListener('load', onLoad)
+    // Pages arrive as lazy chunks after the route changes, so also recompute
+    // whenever the page height settles after a change.
+    let timer = 0
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150)
+    })
+    observer.observe(document.body)
+    return () => {
+      window.removeEventListener('load', onLoad)
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
   }, [])
 }

@@ -67,8 +67,8 @@ export function Hero() {
           </h1>
 
           <p className="hero-fade mt-7 max-w-[54ch] text-lg leading-relaxed text-slate-400 lg:text-xl">
-            Manual, validated security testing for web apps, APIs and networks, backed by
-            tools we build in-house. Always authorized and scope‑bound.
+            We're an offensive-security team. We test web apps, APIs and networks by hand,
+            and we build our own tools to do it better.
           </p>
 
           <div className="hero-fade mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -86,10 +86,6 @@ export function Hero() {
               Our services <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
-
-          <p className="hero-fade mt-6 text-sm text-slate-500">
-            Pricing is based on scope. Testing starts only after written authorization.
-          </p>
         </div>
 
         <div className="hero-orb relative order-first mx-auto grid aspect-square w-44 place-items-center sm:w-56 lg:order-none lg:w-[min(36vw,560px)]">
